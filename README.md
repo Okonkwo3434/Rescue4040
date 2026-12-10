@@ -12,6 +12,11 @@ Live site (once connected): **https://rescue4040.io**
 | `build/original.html` | The compiled app as it stood before the December 2026 changes. The build starts from it. |
 | `build/features.js` | Source for the December 2026 features (see below), written in the app's own React style. |
 | `build/features.css` | Styles for those features. |
+| `build/net.js` | The live connection to Supabase: shared board, staff sign-in, caller link across phones, public reports, live Track page. |
+| `build/config.json` | Site settings: Supabase address and public key, centre, video relay. Empty means training mode. |
+| `build/vendor/` | The official Supabase library (v2.120.0), built into the site so it doesn't depend on an outside download. |
+| `supabase/schema.sql` | Tables, security rules and public functions. Run it once in Supabase. |
+| `docs/BACKEND_SETUP.md` | Step-by-step guide to going live. |
 | `build/build.py` | Applies the content clean-up, weaves the features into the app and writes `index.html`. |
 | `docs/PARTNER_API.md` | Guide for partners putting "4040 inside your app". |
 | `docs/LANGUAGE_PACKS.md` | Guide for country teams adding their languages to the Call Assistant. |
@@ -57,15 +62,21 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 * Pan-African wording replaces "across Nigeria". Other African countries stay in the forms.
 * Bug fix: new browser tabs now reload the saved dispatch state. Before this, the Track page and the caller link opened empty in a new tab.
 
-## What the demo does today, and what it needs next
+## Training mode and live mode
 
-The site runs entirely in the browser, with data saved in the browser. That makes it a complete walk-through for partners on one computer: open the Dispatch Centre in one tab and the caller link in another, and location and video flow between them.
+**Training mode** (when `build/config.json` has no Supabase details) keeps everything inside one browser. It's a complete walk-through for partners: open the Dispatch Centre in one tab and the caller link in another.
 
-To run across real phones, three services need connecting:
+**Live mode** connects the site to Supabase. Follow `docs/BACKEND_SETUP.md`. Then:
 
-1. **A realtime backend** (Supabase Realtime, already used for SpacePlacers) to carry dispatch data, the caller's location and the video signal between devices, and a TURN server so video gets through mobile networks.
-2. **An SMS sender** (a telco or an SMS gateway) so the "Text link to caller" button sends the link itself, not through the dispatcher's phone.
-3. **A speech service** for live transcription in languages browsers don't yet support (Yoruba, Hausa, Igbo, Twi, Amharic and others). The language packs then work on its transcripts unchanged.
+* Staff sign in at `#/staff`. The first person becomes administrator and approves everyone else, with a role and a centre.
+* The Dispatch Centre, Responder app, Hospital portal and Relief case desk need a staff sign-in, and every board change reaches every staff screen in real time.
+* The caller link works from the caller's own phone: their exact location and live video reach the dispatcher.
+* "Get help" reports from the public land on the board, and the Track page shows the reporter a limited, safe status.
+* Each country or city gets its own centre and its own board.
+
+Security rules are in `supabase/schema.sql`. They were tested on a local database: 37 checks, all passing.
+
+Still to connect later: an SMS gateway (so "Text link to caller" sends by itself), a TURN relay for video on difficult mobile networks, and a speech service for African languages browsers don't yet support.
 
 ## Deploy on Vercel
 

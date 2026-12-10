@@ -34,26 +34,26 @@ function r4chan(){try{return new BroadcastChannel("r4-live")}catch{return null}}
    ===================================================================== */
 function R4LivePage(){
   const{state:S,act}=Ls();
-  const iid=r4hashParam("id");
+  const iid=r4hashParam("id"),tok=r4hashParam("t");
   const inc=S.incidents.find(x=>x.id===iid);
   const[loc,setLoc]=w.useState(null),[lmsg,setLmsg]=w.useState(""),[vid,setVid]=w.useState("off"),[facing,setFacing]=w.useState("environment");
   const vref=w.useRef(null),L=w.useRef({});
   const post=m=>{const bc=L.current.bc;bc&&bc.postMessage({...m,id:iid})};
-  const offer=async()=>{const c=L.current;if(!c.stream||typeof RTCPeerConnection>"u")return;try{c.pc&&c.pc.close()}catch{}const pc=new RTCPeerConnection(R4_ICE);c.pc=pc;c.stream.getTracks().forEach(t=>pc.addTrack(t,c.stream));pc.onicecandidate=ev=>{ev.candidate&&post({t:"ice",from:"caller",c:ev.candidate.toJSON()})};const o=await pc.createOffer();await pc.setLocalDescription(o);post({t:"offer",sdp:{type:o.type,sdp:o.sdp}})};
-  w.useEffect(()=>{const bc=r4chan();L.current.bc=bc;if(bc)bc.onmessage=ev=>{const m=ev.data||{};if(m.id!==iid)return;const c=L.current;if(m.t==="want"&&c.stream)offer().catch(()=>{});if(m.t==="answer"&&c.pc&&c.pc.signalingState==="have-local-offer")c.pc.setRemoteDescription(m.sdp).catch(()=>{});if(m.t==="ice"&&m.from==="desk"&&c.pc&&m.c)c.pc.addIceCandidate(m.c).catch(()=>{})};
-    return()=>{const c=L.current;clearInterval(c.timer);try{c.stream&&c.stream.getTracks().forEach(t=>t.stop())}catch{}try{c.pc&&c.pc.close()}catch{}try{bc&&(bc.postMessage({t:"stop",id:iid}),bc.close())}catch{}}},[iid]);
+  const offer=async()=>{const c=L.current;if(!c.stream||typeof RTCPeerConnection>"u")return;try{c.pc&&c.pc.close()}catch{}const pc=new RTCPeerConnection(r4ice());c.pc=pc;c.stream.getTracks().forEach(t=>pc.addTrack(t,c.stream));pc.onicecandidate=ev=>{ev.candidate&&post({t:"ice",from:"caller",c:ev.candidate.toJSON()})};const o=await pc.createOffer();await pc.setLocalDescription(o);post({t:"offer",sdp:{type:o.type,sdp:o.sdp}})};
+  w.useEffect(()=>{const bc=r4liveChan(tok||iid);L.current.bc=bc;if(bc)bc.onmessage=ev=>{const m=ev.data||{};if(m.id!==iid)return;const c=L.current;if(m.t==="want"&&c.stream)offer().catch(()=>{});if(m.t==="answer"&&c.pc&&c.pc.signalingState==="have-local-offer")c.pc.setRemoteDescription(m.sdp).catch(()=>{});if(m.t==="ice"&&m.from==="desk"&&c.pc&&m.c)c.pc.addIceCandidate(m.c).catch(()=>{})};
+    return()=>{const c=L.current;clearInterval(c.timer);try{c.stream&&c.stream.getTracks().forEach(t=>t.stop())}catch{}try{c.pc&&c.pc.close()}catch{}try{bc&&(bc.postMessage({t:"stop",id:iid}),bc.close())}catch{}}},[iid,tok]);
   const sendFrame=()=>{const v=vref.current;if(!v||!v.videoWidth)return;const cv=L.current.cv||(L.current.cv=document.createElement("canvas"));const W=360,H=Math.round(v.videoHeight*W/v.videoWidth);cv.width=W;cv.height=H;cv.getContext("2d").drawImage(v,0,0,W,H);post({t:"frame",jpg:cv.toDataURL("image/jpeg",.62),at:Date.now()})};
   const findMe=()=>{if(!("geolocation"in navigator)){setLmsg("This phone cannot share its location. Tell the dispatcher the street and a landmark.");return}setLmsg("Finding your exact spot…");
     navigator.geolocation.getCurrentPosition(p=>{const lat=+p.coords.latitude.toFixed(6),lng=+p.coords.longitude.toFixed(6),acc=Math.max(1,Math.round(p.coords.accuracy||0)),pc=r4plus(lat,lng);setLoc({lat,lng,acc,pc});setLmsg("");
-      act({type:"R4_LOCATE",id:iid,lat,lng,acc,plus:pc.full,address:`${pc.short} · exact spot from caller's phone (±${acc} m)`})},
+      r4live()&&tok?r4callerSend(tok,"location",{lat,lng,acc}):act({type:"R4_LOCATE",id:iid,lat,lng,acc,plus:pc.full,address:`${pc.short} · exact spot from caller's phone (±${acc} m)`})},
       err=>setLmsg(err&&err.code===1?"Location permission was refused. Tap the lock icon in your browser, allow location, then try again. Or tell the dispatcher the street and a landmark.":"We could not get a fix. Step into the open if it is safe, then try again."),{enableHighAccuracy:!0,timeout:15e3,maximumAge:0})};
   const startVideo=async fm=>{const md=navigator.mediaDevices;if(!md||!md.getUserMedia){setVid("unsupported");return}setVid("starting");
     try{const old=L.current.stream;old&&old.getTracks().forEach(t=>t.stop());const st=await md.getUserMedia({video:{facingMode:fm||facing,width:{ideal:1280}},audio:!1});L.current.stream=st;const v=vref.current;v.srcObject=st;v.muted=!0;await v.play().catch(()=>{});setVid("on");
-      if(!old)act({type:"R4_VIDEO",id:iid,on:!0});clearInterval(L.current.timer);L.current.timer=setInterval(sendFrame,1e3);offer().catch(()=>{})}catch(err){setVid("denied")}};
-  const stopVideo=()=>{const c=L.current;clearInterval(c.timer);try{c.stream&&c.stream.getTracks().forEach(t=>t.stop())}catch{}try{c.pc&&c.pc.close()}catch{}c.stream=null;c.pc=null;post({t:"stop"});setVid("off");act({type:"R4_VIDEO",id:iid,on:!1})};
+      if(!old)r4live()&&tok?r4callerSend(tok,"video",{on:!0}):act({type:"R4_VIDEO",id:iid,on:!0});clearInterval(L.current.timer);L.current.timer=setInterval(sendFrame,1e3);offer().catch(()=>{})}catch(err){setVid("denied")}};
+  const stopVideo=()=>{const c=L.current;clearInterval(c.timer);try{c.stream&&c.stream.getTracks().forEach(t=>t.stop())}catch{}try{c.pc&&c.pc.close()}catch{}c.stream=null;c.pc=null;post({t:"stop"});setVid("off");r4live()&&tok?r4callerSend(tok,"video",{on:!1}):act({type:"R4_VIDEO",id:iid,on:!1})};
   const flip=()=>{const f=facing==="environment"?"user":"environment";setFacing(f);startVideo(f)};
 
-  if(!iid)return r4h("section",{className:"mx-auto max-w-3xl px-4 sm:px-6 py-16"},
+  if(!iid&&!tok)return r4h("section",{className:"mx-auto max-w-3xl px-4 sm:px-6 py-16"},
     r4h("p",{className:"r4-k",style:{color:R4C.red}},"Rescue4040 Live"),
     r4h("h1",{className:"text-4xl sm:text-5xl tracking-tight mb-4"},"This page opens from your dispatcher’s text."),
     r4h("p",{className:"text-[#B8B8B8] mb-6"},"When you call or text 4040, the dispatcher can text you a secure link. Tapping it brings you here, where one tap shares your exact spot and, if you choose, lets the dispatcher see the scene through your camera. Nothing to download."),
@@ -103,19 +103,20 @@ function R4LiveDesk(){
   const[sel,setSel]=w.useState(null),[frame,setFrame]=w.useState(null),[rtc,setRtc]=w.useState(!1),[copied,setCopied]=w.useState(!1);
   const inc=list.find(x=>x.id===sel)||list[0];
   const vref=w.useRef(null),L=w.useRef({});
-  const iid=inc?inc.id:"";
-  w.useEffect(()=>{setFrame(null);setRtc(!1);if(!iid)return;const bc=r4chan();if(!bc)return;const c=L.current;const post=m=>bc.postMessage({...m,id:iid});
+  const iid=inc?inc.id:"",itok=inc&&inc.r4live&&inc.r4live.token||"";
+  w.useEffect(()=>{if(!iid||!r4live()||itok||!r4isStaff())return;const t=r4token();R4NET.sb.from("caller_links").insert({token:t,centre:R4NET.centre,incident_id:iid}).then(({error})=>{error?R4NET.error="Could not create the caller link: "+error.message:act({type:"R4_TOKEN",id:iid,token:t})})},[iid,itok]);
+  w.useEffect(()=>{setFrame(null);setRtc(!1);if(!iid||r4live()&&!itok)return;const bc=r4liveChan(itok||iid);if(!bc)return;const c=L.current;const post=m=>bc.postMessage({...m,id:iid});
     bc.onmessage=async ev=>{const m=ev.data||{};if(m.id!==iid)return;
       if(m.t==="frame")setFrame({jpg:m.jpg,at:m.at});
       if(m.t==="stop"){setFrame(null);setRtc(!1);try{c.pc&&c.pc.close()}catch{}c.pc=null}
-      if(m.t==="offer"&&typeof RTCPeerConnection<"u"){try{c.pc&&c.pc.close()}catch{}const pc=new RTCPeerConnection(R4_ICE);c.pc=pc;
+      if(m.t==="offer"&&typeof RTCPeerConnection<"u"){try{c.pc&&c.pc.close()}catch{}const pc=new RTCPeerConnection(r4ice());c.pc=pc;
         pc.ontrack=e2=>{const v=vref.current;if(v){v.srcObject=e2.streams[0];v.muted=!0;v.play().catch(()=>{})}};
         pc.onconnectionstatechange=()=>setRtc(pc.connectionState==="connected");
         pc.onicecandidate=e2=>{e2.candidate&&post({t:"ice",from:"desk",c:e2.candidate.toJSON()})};
         try{await pc.setRemoteDescription(m.sdp);const a=await pc.createAnswer();await pc.setLocalDescription(a);post({t:"answer",sdp:{type:a.type,sdp:a.sdp}})}catch{}}
       if(m.t==="ice"&&m.from==="caller"&&c.pc&&m.c)c.pc.addIceCandidate(m.c).catch(()=>{})};
     post({t:"want"});
-    return()=>{try{c.pc&&c.pc.close()}catch{}c.pc=null;bc.close()}},[iid]);
+    return()=>{try{c.pc&&c.pc.close()}catch{}c.pc=null;bc.close()}},[iid,itok]);
 
   const training=()=>{const id=ya("R");act({type:"CREATE_INCIDENT",id,source:"4040-voice",phone:"+234 803 555 0142",address:"Admiralty Way, Lekki",description:"Man collapsed in the office, not breathing",training:!0});setSel(id)};
   if(!inc)return r4h("div",{className:"r4-desk"},
@@ -124,9 +125,9 @@ function R4LiveDesk(){
     r4h("p",{className:"r4-muted",style:{marginBottom:16}},"When a 4040 call comes in, text the caller a link. One tap pins their exact spot on this board and can open their camera, so you see the scene even where the drone cannot, such as inside a building."),
     r4h("button",{type:"button",className:"r4-btn",style:{background:R4C.red},onClick:training},"Start a training call"));
 
-  const url=r4base()+"#/live?id="+inc.id,lv=inc.r4live||{},exact=!inc.location.approximate,pc=r4plus(inc.location.lat,inc.location.lng);
+  const lv=inc.r4live||{},url=r4base()+"#/live?id="+inc.id+(lv.token?"&t="+lv.token:""),exact=!inc.location.approximate,pc=r4plus(inc.location.lat,inc.location.lng);
   const sms=`sms:${(inc.caller.phone||"").replace(/\s/g,"")}?&body=${encodeURIComponent("Rescue4040: help is on the way. Tap to show us exactly where you are: "+url)}`;
-  const sent=()=>{lv.sentAt||act({type:"R4_LINK",id:inc.id})};
+  const sent=()=>{lv.sentAt||act({type:"R4_LINK",id:inc.id,token:lv.token})};
   const videoOn=!!(rtc||frame&&now-frame.at<5e3);
   return r4h("div",{className:"r4-desk r4-desk-grid"},
     r4h("div",{className:"r4-desk-list"},

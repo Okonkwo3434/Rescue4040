@@ -13,10 +13,14 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = (HERE / "features.js").read_text(encoding="utf-8")
+features = (HERE / "features.js").read_text(encoding="utf-8") + "\n" + (HERE / "net.js").read_text(encoding="utf-8")
+vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
+import json
+cfg_path = HERE / "config.json"
+cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
 css = (HERE / "features.css").read_text(encoding="utf-8")
 
-if "</script" in features:
+if "</script" in features or "</script" in vendor:
     sys.exit("features.js must not contain a closing script tag")
 
 EMAIL = "support@rescue4040.io"
@@ -49,10 +53,30 @@ EDITS = [
 
     # ---------- store: actions for the caller link ----------
     ('case"NOTE":{const d=Vt(l,r.id);',
-     'case"R4_LINK":{const d=Vt(l,r.id);return d?(d.r4live={...(d.r4live||{}),sentAt:r.at},Qe(d,r.at,"Live link texted to caller "+d.caller.phone,r.who??"Dispatcher"),l):i}'
-     'case"R4_LOCATE":{const d=Vt(l,r.id);return d?(d.location={lat:r.lat,lng:r.lng,address:r.address,approximate:!1},d.r4live={...(d.r4live||{}),acc:r.acc,fixAt:r.at,plus:r.plus},Qe(d,r.at,`Exact location from caller\'s phone: ${r.plus} (±${r.acc} m)`,"Caller link"),l):i}'
-     'case"R4_VIDEO":{const d=Vt(l,r.id);return d?(d.r4live={...(d.r4live||{}),video:r.on,videoAt:r.at},Qe(d,r.at,r.on?"Caller started live video":"Caller ended live video","Caller link"),l):i}'
+     'case"R4_TOKEN":{const d=Vt(l,r.id);return d?(d.r4live={...(d.r4live||{}),token:r.token},l):i}'
+     'case"R4_LINK":{const d=Vt(l,r.id);return d?(d.r4live={...(d.r4live||{}),sentAt:r.at,token:r.token||(d.r4live||{}).token},Qe(d,r.at,"Live link texted to caller "+d.caller.phone,r.who??"Dispatcher"),l):i}'
+     'case"R4_LOCATE":{const d=Vt(l,r.id);if(d&&r.ref&&d.r4live&&(d.r4live.lref||0)>=r.ref)return i;return d?(d.location={lat:r.lat,lng:r.lng,address:r.address,approximate:!1},d.r4live={...(d.r4live||{}),acc:r.acc,fixAt:r.at,plus:r.plus,lref:r.ref||(d.r4live||{}).lref},Qe(d,r.at,`Exact location from caller\'s phone: ${r.plus} (±${r.acc} m)`,"Caller link"),l):i}'
+     'case"R4_VIDEO":{const d=Vt(l,r.id);if(d&&r.ref&&d.r4live&&(d.r4live.vref||0)>=r.ref)return i;return d?(d.r4live={...(d.r4live||{}),video:r.on,videoAt:r.at,vref:r.ref||(d.r4live||{}).vref},Qe(d,r.at,r.on?"Caller started live video":"Caller ended live video","Caller link"),l):i}'
      'case"NOTE":{const d=Vt(l,r.id);', 1),
+
+    # ---------- store ⇄ live connection (build/net.js) ----------
+    ('h=w.useCallback((v,g)=>{var y;const f=I1(d.current,v);f!==d.current&&(d.current=f,i(f),L1(f),g&&v.type!=="TICK"&&((y=m.current)==null||y.postMessage(v)))},[]);',
+     'h=w.useCallback((v,g)=>{var y;if(v&&v._aid){if(r4seen.has(v._aid))return;r4seen.add(v._aid)}const f=I1(d.current,v);if(f!==d.current&&v&&v._aid)f.r4aids=[...(d.current.r4aids||[]).slice(-400),v._aid];f!==d.current&&(d.current=f,i(f),L1(f),g&&v.type!=="TICK"&&((y=m.current)==null||y.postMessage(v),window.__r4out&&window.__r4out(v)))},[]);', 1),
+    ('m.current&&(m.current.onmessage=f=>h(f.data,!1));',
+     'm.current&&(m.current.onmessage=f=>h(f.data,!1));window.__r4recv=f=>h(f,!1);window.__r4snap=()=>d.current;window.__r4load=f=>{d.current=f;i(f);L1(f)};', 1),
+    ('const g={...v,at:v.at??Date.now()};h(g,!0)}', 'const g={...v,at:v.at??Date.now(),_aid:v._aid??r4aid()};h(g,!0)}', 1),
+    ('return e.jsx(Gx.Provider,{value:{state:r,now:l,act:x}', 'window.__r4act=x;return e.jsx(Gx.Provider,{value:{state:r,now:l,act:x}', 1),
+
+    # ---------- staff sign-in, gate, live track page, public reports ----------
+    ('"live","developers"],Np=', '"live","developers","staff"],Np=', 1),
+    ('function uN0({route:n}){const r=ss("home");switch(n){',
+     'function uN0({route:n}){const r=ss("home");r4useNet();if(R4_OPS_ROUTES.includes(n)&&!r4canOps())return e.jsx(R4Gate,{route:n});switch(n){case"staff":return e.jsx(R4Staff,{});', 1),
+    ('case"track":return e.jsx(Z1,{},window.location.hash);',
+     'case"track":return r4live()&&!r4isStaff()?e.jsx(R4TrackLive,{},window.location.hash):e.jsx(Z1,{},window.location.hash);', 1),
+    ('e.jsx(R4Banner,{route:p.route}),e.jsx(uN0,p)', 'e.jsx(R4Banner,{route:p.route}),e.jsx(uN0,p),e.jsx(R4NetPill,{})', 1),
+    ('["relief-cases","Relief case desk"],["help","Get help now"]]', '["relief-cases","Relief case desk"],["help","Get help now"],["staff","Staff sign-in"]]', 1),
+    ('n({type:"CREATE_INCIDENT",id:y,source:"web",', 'r4pub(n)({type:"CREATE_INCIDENT",id:y,source:"web",', 1),
+    ('e.jsx(Ns,{className:"h-3 w-3 mr-1"}),"TRAINING MODE"]', 'e.jsx(Ns,{className:"h-3 w-3 mr-1"}),r4live()&&r4isStaff()?"LIVE":"TRAINING MODE"]', 1),
 
     # ---------- location: say what really happens ----------
     ("your phone's location arrives with the call, so you never have to explain where you are.",
@@ -131,6 +155,16 @@ anchor = "function uN(p){"
 if out.count(anchor) != 1:
     sys.exit("page-switch anchor not found")
 out = out.replace(anchor, features + "\n" + anchor)
+
+# Supabase library and site settings, loaded before the app
+head_scripts = (
+    "<script>window.R4_CONFIG=" + json.dumps({k: cfg.get(k, "") for k in ("supabaseUrl", "supabaseAnonKey", "centre")} | ({"ice": cfg["ice"]} if cfg.get("ice") else {})) + ";</script>\n"
+    "<script>" + vendor + "</script>\n"
+)
+anchor2 = '<script type="module" crossorigin>'
+if out.count(anchor2) != 1:
+    sys.exit("module script anchor not found once")
+out = out.replace(anchor2, head_scripts + anchor2)
 
 # styles
 if out.count("</head>") != 1:
