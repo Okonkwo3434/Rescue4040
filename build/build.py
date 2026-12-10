@@ -13,7 +13,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
+features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
 vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
 import json
 cfg_path = HERE / "config.json"
@@ -184,6 +184,29 @@ EDITS = [
     ('"Professionals offering services from real estate to construction, emergency response, and consulting"',
      '"Ambulance, fire, tow, marine and air operators who answer 4040 dispatches"', 1),
     ('children:"Nationwide reach"', 'children:"Pan-African reach"', 1),
+
+    # ---------- December 2026 · Cover my parents, Trust & compliance, Partner centre, Team inbox (build/partners.js) ----------
+    ('"live","developers","staff","countries","silent"],Np=', '"live","developers","staff","countries","silent","parents","trust","partners","inbox"],Np=', 1),
+    ('case"silent":return e.jsx(R4Silent,{});', 'case"silent":return e.jsx(R4Silent,{});case"parents":return e.jsx(R4Parents,{});case"trust":return e.jsx(R4Trust,{});case"partners":return e.jsx(R4Partners,{});case"inbox":return e.jsx(R4Inbox,{});', 1),
+    ('const R4MAP={"silent":"telco4040",', 'const R4MAP={"parents":"cover","trust":"government","partners":"hospitals","silent":"telco4040",', 1),
+    ('{r:"relief-cases",label:"Relief Cases"},{r:"funding",label:"Funding"}]', '{r:"relief-cases",label:"Relief Cases"},{r:"funding",label:"Funding"},{r:"partners",label:"Partners"}]', 1),
+    ('{r:"cover",label:"Get covered"},{r:"developers",label:"4040 in your app"},', '{r:"cover",label:"Get covered"},{r:"parents",label:"Cover my parents"},{r:"partners",label:"Partner centre"},{r:"trust",label:"Trust & compliance"},{r:"developers",label:"4040 in your app"},', 1),
+    ('["silent","Silent SOS (*4040#)"],["staff","Staff sign-in"]]', '["silent","Silent SOS (*4040#)"],["staff","Staff sign-in"],["inbox","Team inbox"]]', 1),
+    ('["cover","Get covered"],["my-circle","My Circle"],', '["cover","Get covered"],["parents","Cover my parents"],["partners","Partner centre"],["my-circle","My Circle"],', 1),
+    ('["impact","Impact dashboard"],["blueprint","Response blueprint"]]', '["impact","Impact dashboard"],["blueprint","Response blueprint"],["trust","Trust & compliance"]]', 1),
+    ('e.jsx(R4Banner,{route:p.route}),e.jsx(uN0,p)', 'e.jsx(R4DemoBar,{}),e.jsx(R4Banner,{route:p.route}),e.jsx(uN0,p)', 1),
+    # every form also lands in the Team inbox; the email app is the fallback
+    ('window.location.href=`mailto:${va}?subject=${encodeURIComponent("Rescue4040: "+n)}&body=${encodeURIComponent(o)}`,ms.success("Your email app is opening with these details. Press Send to deliver them to the Rescue4040 team.",`If nothing opens, email ${va} or call ${gi}.`)}',
+     'r4inboxSend(/partner|hospital|operator|guardian|agenc|government|telco|api key/i.test(n)?"partner":"message",n,r,o,()=>{window.location.href=`mailto:${va}?subject=${encodeURIComponent("Rescue4040: "+n)}&body=${encodeURIComponent(o)}`,ms.success("Your email app is opening with these details. Press Send to deliver them to the Rescue4040 team.",`If nothing opens, email ${va} or call ${gi}.`)})}', 1),
+    # plan sign-ups reach the team, not only this browser
+    ('sok(rec);d&&d()', 'sok(rec);d&&d();r4inboxSub(rec)', 1),
+    # office: Greenland Estate (interim)
+    ('[Ye,"Emergency",e.jsx("span",{className:"text-[#F05D5E]",children:"4040"}),"tel:4040"]]', '[Ye,"Emergency",e.jsx("span",{className:"text-[#F05D5E]",children:"4040"}),"tel:4040"],[At,"Office",R4_OFFICE.short,R4_OFFICE.map]]', 1),
+    ('children:["© ",new Date().getFullYear()," Rescue4040 · rescue4040.io · Payments by Linili"]', 'children:["© ",new Date().getFullYear()," Rescue4040 · rescue4040.io · "+R4_OFFICE.short+" · Payments by Linili"]', 1),
+    ('e.jsx("a",{href:jt("contact"),className:"no-underline hover:text-white",children:"Contact"}),', 'e.jsx("a",{href:jt("contact"),className:"no-underline hover:text-white",children:"Contact"}),e.jsx("a",{href:jt("trust"),className:"no-underline hover:text-white",children:"Trust & compliance"}),e.jsx("a",{href:jt("partners"),className:"no-underline hover:text-white",children:"Partners"}),', 1),
+    # Get covered: a door for families abroad
+    ('e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-10 flex flex-wrap items-center justify-between gap-4",children:[e.jsx("p",{className:"text-[#B8B8B8] m-0",children:"Run an ambulance',
+     'e.jsx(R4ParentsDoor,{}),e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-10 flex flex-wrap items-center justify-between gap-4",children:[e.jsx("p",{className:"text-[#B8B8B8] m-0",children:"Run an ambulance', 1),
 ]
 
 out = src

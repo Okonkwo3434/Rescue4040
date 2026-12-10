@@ -17,6 +17,7 @@ Live site (once connected): **https://rescue4040.com**
 | `build/vendor/` | The official Supabase library (v2.120.0), built into the site so it doesn't depend on an outside download. |
 | `build/countries.js` | The Country Launch Kit: all 54 African countries, the Where we operate page, the per-country setup and checklist, and the country picker in the red bar. |
 | `build/silent.js` | The Silent SOS page and its on-screen phone. |
+| `build/partners.js` | Cover my parents, Trust & compliance, the Partner centre and walk-through, and the Team inbox. |
 | `api/` | Silent SOS receivers for USSD (`/api/ussd`) and SMS (`/api/sms`), run by Vercel. `api/_menu.js` holds the \*4040# menu, shared with the website. |
 | `docs/SILENT_SOS.md` | How Silent SOS works and how to connect a USSD/SMS gateway. |
 | `supabase/schema.sql` | Tables, security rules and public functions. Run it once in Supabase. |
@@ -80,6 +81,13 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 * **Silent alerts** (attack or kidnap) arrive as P1 Critical, marked "do not call or text back". The Caller Live desk shows a red warning, and the caller link is switched off.
 * Alerts go to the live board of the caller's country, worked out from their dialling code. A country that isn't live yet tells callers to use the national emergency number.
 * A USSD/SMS gateway connects to the two receivers. See `docs/SILENT_SOS.md`.
+
+### 6. Cover my parents, Trust & compliance, Partner centre, Team inbox
+
+* **Cover my parents (`#/parents`).** A plan for Africans abroad to cover their parents at home. It has three plans (Parent Watch, Parent Care and Parent Care Plus), priced separately in USD, GBP, EUR and CAD (placeholder prices) and paid through Linili. Members get daily or weekly check-in calls in the parent's language, a fall-alert pendant, and visits from a Hero or responder when a call goes unanswered. My Circle reaches the children abroad. A "day in the life" timeline shows Lagos time beside the child's city. Associations abroad can enquire about group cover.
+* **Trust & compliance (`#/trust`).** Company facts, the office (Greenland Estate, Lekki, Lagos, used for now), a regulatory map (NCC, NCAA, NDPC, health, NEMA and SEMAs, CBN through Linili, other countries), data protection, safety and quality, and Relief Fund governance. Also includes a compliance-pack request form and a "Raise a concern" form, which can be sent anonymously.
+* **Partner centre (`#/partners`).** Ten partner types, how onboarding works, service standards and an enquiry form. The **partner walk-through** opens the Dispatch Centre, Responder app, Hospital portal and Relief desk with training data in the visitor's own browser, so partners can click through the live site without a staff account. A green bar marks it, and nothing reaches the live board.
+* **Team inbox (`#/inbox`, staff only).** Every form on the site, every plan sign-up and every Cover my parents request is saved through `submit_message()`. Staff read messages, reply by email and mark them done. If the database can't be reached, the visitor's email app opens to support@rescue4040.com instead. To set it up, run `supabase/migrations-2026-12-10-team-inbox.sql` once in Supabase. It is already included in `schema.sql`.
 
 ## Training mode and live mode
 

@@ -18,7 +18,7 @@ const r4clientId=Math.random().toString(36).slice(2)+Date.now().toString(36);
 const R4NET={status:"off",sb:null,session:null,staff:null,request:null,centres:[],error:"",lastEventId:0,centre:"ng-lagos",opsOn:!1,rt:"",dirty:!1,subs:new Set(),chans:[]};
 const r4emit=()=>{R4NET.subs.forEach(f=>{try{f()}catch{}})};
 function r4useNet(){const[,f]=w.useState(0);w.useEffect(()=>{const s=()=>f(x=>x+1);R4NET.subs.add(s);return()=>{R4NET.subs.delete(s)}},[]);return R4NET}
-const r4live=()=>!!R4NET.sb;
+const r4live=()=>!!R4NET.sb&&!r4demo();
 const r4isStaff=()=>!!(R4NET.staff&&R4NET.staff.active);
 const r4canOps=()=>!r4live()||r4isStaff();
 const r4canDispatch=()=>r4isStaff()&&["admin","dispatcher"].includes(R4NET.staff.role);
@@ -126,7 +126,8 @@ function R4Gate({route}){const N=r4useNet();
     r4h("p",{className:"r4-k",style:{color:R4C.red}},"Staff only"),
     r4h("h1",{className:"text-4xl sm:text-5xl tracking-tight mb-4"},"Please sign in to continue."),
     r4h("p",{className:"text-[#B8B8B8] mb-6"},N.status==="pending"?"Your account is waiting for an administrator to approve it. You will get access as soon as they do.":N.status==="connecting"?"Connecting to the dispatch centre…":"The "+({dispatch:"Dispatch Centre",responder:"Responder app","hospital-portal":"Hospital portal","relief-cases":"Relief case desk"}[route]||"page")+" holds live emergencies, so only approved Rescue4040 staff can open it."),
-    N.status!=="connecting"?r4h("a",{href:jt("staff"),className:"r4-btn",style:{background:R4C.red}},"Staff sign-in"):null)}
+    N.status!=="connecting"?r4h("div",{className:"flex flex-wrap gap-3"},r4h("a",{href:jt("staff"),className:"r4-btn",style:{background:R4C.red}},"Staff sign-in"),N.status!=="pending"?r4h("button",{type:"button",className:"r4-btn",style:{background:R4C.lemon},onClick:()=>r4startDemo(route)},"Open the partner walk-through"):null):null,
+    N.status!=="connecting"&&N.status!=="pending"?r4h("p",{className:"r4-muted",style:{fontSize:13,marginTop:14}},"Partners: the walk-through shows this page with training data, in your browser only."):null)}
 
 /* ---------- small status pill for staff ---------- */
 function R4NetPill(){const N=r4useNet();if(!r4live()||N.status==="public"||N.status==="off")return null;
