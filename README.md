@@ -1,2 +1,95 @@
 # Rescue4040
-An app for helping people in a space under emergency situation
+
+Crisis Response & Relief Network: rapid rescue, lasting relief. A SpacePlacers company, built for Africa and launching first in Nigeria.
+
+Live site (once connected): **https://rescue4040.com**
+
+## What is in this repository
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole site in one file. This is what Vercel serves. **Don't edit it by hand**: it is rebuilt from `build/`. |
+| `build/original.html` | The compiled app as it stood before the December 2026 changes. The build starts from it. |
+| `build/features.js` | Source for the December 2026 features (see below), written in the app's own React style. |
+| `build/features.css` | Styles for those features. |
+| `build/net.js` | The live connection to Supabase: shared board, staff sign-in, caller link across phones, public reports, live Track page. |
+| `build/config.json` | Site settings: Supabase address and public key, centre, video relay. Empty means training mode. |
+| `build/vendor/` | The official Supabase library (v2.120.0), built into the site so it doesn't depend on an outside download. |
+| `build/countries.js` | The Country Launch Kit: all 54 African countries, the Where we operate page, the per-country setup and checklist, and the country picker in the red bar. |
+| `supabase/schema.sql` | Tables, security rules and public functions. Run it once in Supabase. |
+| `docs/BACKEND_SETUP.md` | Step-by-step guide to going live. |
+| `build/build.py` | Applies the content clean-up, weaves the features into the app and writes `index.html`. |
+| `docs/PARTNER_API.md` | Guide for partners putting "4040 inside your app". |
+| `docs/LANGUAGE_PACKS.md` | Guide for country teams adding their languages to the Call Assistant. |
+
+## Rebuild
+
+```bash
+python3 build/build.py
+```
+
+Every edit in `build.py` states how many times its text must appear in the app. If anything doesn't match, the build stops and changes nothing.
+
+## Features added in December 2026
+
+### 1. Caller Live: exact location and live video, no app
+
+* **Dispatch Centre → Caller Live tab.** For any active emergency, the dispatcher texts the caller a secure link, copies it, or opens the caller's view.
+* **Caller page `#/live?id=R-XXXX`.** One tap shares the phone's GPS position, shown as a short Plus Code the caller can read aloud (for example `CCJF+QJ`). A second tap streams the phone camera to the dispatcher, with the rear or front camera and no sound, so the drone's blind spot (indoors) is covered.
+* The incident's location switches from "network estimate" to "exact spot", and every step is written to the incident log.
+
+### 2. Call Assistant: every caller in their own language, across Africa
+
+* **Dispatch Centre → Call Assistant tab.** Listen live (Chrome or Edge), type what the caller says, or play a sample call.
+* It picks out the emergency phrases, gives the English meaning, classifies the call with the app's own engine (type, priority, casualties) and flags **possible cardiac arrest** with CPR coaching. CPR scripts ship in English, Pidgin and French.
+* Starter language packs: **Pidgin, Yoruba, Hausa, Igbo, Swahili, French** (plus English).
+* **Language packs tab:** any country team can add a language by uploading JSON or CSV, or by pasting phrases. A new pack works at once as a *draft* until a native speaker marks it *reviewed*. Packs can be downloaded and shared. Any script works (for example Amharic). See `docs/LANGUAGE_PACKS.md`.
+
+### 3. 4040 inside your app: the Partner API (`#/developers`)
+
+* A page for ride-hailing apps, banks, estates, fleets and insurers. It covers the events (SOS, crash, silent alarm, medical alert, breakdown), the request format, the webhooks and how partners pay.
+* A **sandbox** sends a training alert straight to the dispatch board and shows the webhooks your app would receive as the response unfolds.
+* An API-key request form, which emails the team.
+
+### Clean-up in the same release
+
+* Contact email is now **support@rescue4040.com** (set up this mailbox before launch).
+* One response promise everywhere: **12 minutes**. The older "< 15 minutes" claims are gone.
+* Invented results removed from the government page ("Lives Saved: 156", the 25% discount, the $45,000 example). The impact dashboard is marked "Sample figures".
+* No tax-deductible claims.
+* Plan names now use B2C, B2B, B2G and B2VI everywhere. The old "B2I" label is gone.
+* SpacePlacers listing language removed from the partner page.
+* Location wording now says what really happens: the network's position comes with the call, and the one-tap link pins the exact spot.
+* Pan-African wording replaces "across Nigeria". Other African countries stay in the forms.
+* Bug fix: new browser tabs now reload the saved dispatch state. Before this, the Track page and the caller link opened empty in a new tab.
+
+### 4. Country Launch Kit (`#/countries`)
+
+* **Where we operate:** every country, shown as live or coming soon.
+* **Launch kit for administrators:** pick any of Africa's 54 countries. City, currency, time zone, dialling code, map centre and languages fill in. Then set the short code, emergency agencies (and which are partners), partner hospitals, language packs and local plan prices. A launch checklist gives a readiness score, with **Go live** and **Pause**.
+* **Country picker in the red bar.** A live country shows its short code. A coming-soon country shows its local emergency numbers, and the Get help page follows suit.
+* **Separate boards:** each live country's dispatch board is its own. It opens on its own city with its own hospitals, and runs in real time without the Lagos training scenarios or board reset.
+
+## Training mode and live mode
+
+**Training mode** (when `build/config.json` has no Supabase details) keeps everything inside one browser. It's a complete walk-through for partners: open the Dispatch Centre in one tab and the caller link in another.
+
+**Live mode** connects the site to Supabase. Follow `docs/BACKEND_SETUP.md`. Then:
+
+* Staff sign in at `#/staff`. The first person becomes administrator and approves everyone else, with a role and a centre.
+* The Dispatch Centre, Responder app, Hospital portal and Relief case desk need a staff sign-in, and every board change reaches every staff screen in real time.
+* The caller link works from the caller's own phone: their exact location and live video reach the dispatcher.
+* "Get help" reports from the public land on the board, and the Track page shows the reporter a limited, safe status.
+* Each country or city gets its own centre and its own board.
+
+Security rules are in `supabase/schema.sql`. They were tested on a local database: 46 checks, all passing.
+
+Still to connect later: an SMS gateway (so "Text link to caller" sends by itself), a TURN relay for video on difficult mobile networks, and a speech service for African languages browsers don't yet support.
+
+## Deploy on Vercel
+
+1. In Vercel, choose **Add New → Project** and import `Okonkwo3434/Rescue4040`.
+2. Framework preset: **Other**. No build command. Output directory: `.` (the repository root).
+3. Add the domain `rescue4040.com` under **Settings → Domains**.
+
+Camera and location sharing need HTTPS, which Vercel provides.
