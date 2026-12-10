@@ -162,6 +162,13 @@ EDITS = [
     ('children:[1,6,20,60].map(j=>e.jsx("option",{value:j,className:"bg-black"', 'children:(r4training()?[1,6,20,60]:[1]).map(j=>e.jsx("option",{value:j,className:"bg-black"', 1),
     ('children:"Command centre · simulated incidents for training and partner walk-throughs"', 'children:r4training()?"Command centre · simulated incidents for training and partner walk-throughs":"Live board · "+((r4boardCentre()||{}).name||"Dispatch Centre")', 1),
 
+    # ---------- live site: no training labels or training tools for the public ----------
+    ('e.jsxs("span",{className:"r4-live",children:[e.jsx("i",{}),"Training mode · from Dispatch Centre exercises"]})',
+     'e.jsxs("span",{className:"r4-live",children:[e.jsx("i",{}),r4live()?"Measured from launch":"Training mode · from Dispatch Centre exercises"]})', 1),
+    ('children:["Figures update live from the Dispatch Centre. Live 4040 figures replace training figures at launch. ",e.jsx("a",{href:jt("dispatch"),className:"text-white",children:"Run a training scenario"})]',
+     'children:r4live()?["Real 4040 response times appear here once Rescue4040 opens to the public."]:["Figures update live from the Dispatch Centre. Live 4040 figures replace training figures at launch. ",e.jsx("a",{href:jt("dispatch"),className:"text-white",children:"Run a training scenario"})]', 1),
+    ('!o&&e.jsx("button",{onClick:v,disabled:!m.location.trim(),', '!o&&r4training()&&e.jsx("button",{onClick:v,disabled:!m.location.trim(),', 1),
+
     # ---------- partner page: remove SpacePlacers listing language ----------
     ('"Asset owners listing properties, spaces, and physical facilities for sale, rent, or remodeling"',
      '"Hospitals, clinics, estates and venues that host responders, drone pads and AEDs"', 1),
