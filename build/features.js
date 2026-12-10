@@ -144,6 +144,10 @@ function R4LiveDesk(){
           r4h("p",{className:"r4-muted"},(yo[inc.priority]||"")+" · caller "+inc.caller.phone+" · "+inc.description)),
         r4h("span",{className:"r4-live",style:videoOn?{}:{color:"#8A8A8A",borderColor:"#2A2A2A"}},r4h("i",{style:videoOn?{}:{background:"#8A8A8A",animation:"none"}}),videoOn?"Video live":"No video yet")),
       r4h("div",{className:"r4-desk-cols"},
+        r4isSilent(inc)?r4h("div",{className:"r4-desk-card",style:{borderColor:R4C.red,background:"#1A0B0B"}},
+          r4h("p",{className:"r4-k",style:{color:R4C.red}},"Silent alert"),
+          r4h("p",{className:"text-sm text-white m-0",style:{fontWeight:700}},"Do not call or text this caller."),
+          r4h("p",{className:"text-sm text-[#D8D8D8]",style:{margin:"8px 0 0"}},"They reported silently because a call could put them in danger. The caller link is switched off. Send responders quietly and tell police partners it is a silent alert.")):
         r4h("div",{className:"r4-desk-card"},
           r4h("p",{className:"r4-k"},"1 · Send the link"),
           r4h("p",{className:"text-sm text-[#D8D8D8] mb-3"},"Text the caller while you stay on the line. It opens in any phone browser. No app."),

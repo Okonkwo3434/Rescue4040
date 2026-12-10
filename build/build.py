@@ -13,7 +13,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = "\n".join((HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js"))
+features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
 vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
 import json
 cfg_path = HERE / "config.json"
@@ -168,6 +168,15 @@ EDITS = [
     ('children:["Figures update live from the Dispatch Centre. Live 4040 figures replace training figures at launch. ",e.jsx("a",{href:jt("dispatch"),className:"text-white",children:"Run a training scenario"})]',
      'children:r4live()?["Real 4040 response times appear here once Rescue4040 opens to the public."]:["Figures update live from the Dispatch Centre. Live 4040 figures replace training figures at launch. ",e.jsx("a",{href:jt("dispatch"),className:"text-white",children:"Run a training scenario"})]', 1),
     ('!o&&e.jsx("button",{onClick:v,disabled:!m.location.trim(),', '!o&&r4training()&&e.jsx("button",{onClick:v,disabled:!m.location.trim(),', 1),
+
+    # ---------- Silent SOS (build/silent.js, api/_menu.js) ----------
+    ('"live","developers","staff","countries"],Np=', '"live","developers","staff","countries","silent"],Np=', 1),
+    ('case"countries":return e.jsx(R4Countries,{});', 'case"countries":return e.jsx(R4Countries,{});case"silent":return e.jsx(R4Silent,{});', 1),
+    ('const R4MAP={"countries":"about",', 'const R4MAP={"silent":"telco4040","countries":"about",', 1),
+    ('{r:"countries",label:"Where we operate"},', '{r:"silent",label:"Silent SOS (*4040#)"},{r:"countries",label:"Where we operate"},', 1),
+    ('["help","Get help now"],["staff","Staff sign-in"]]', '["help","Get help now"],["silent","Silent SOS (*4040#)"],["staff","Staff sign-in"]]', 1),
+    ('"4040-sms":"4040 SMS",', '"4040-sms":"4040 SMS","4040-ussd":"4040 USSD (*4040#)",', 1),
+    ('children:"Can\'t speak safely? Type the details here instead.', 'children:"Can\'t speak safely? Dial *4040# from any phone (see Silent SOS), or type the details here instead.', 1),
 
     # ---------- partner page: remove SpacePlacers listing language ----------
     ('"Asset owners listing properties, spaces, and physical facilities for sale, rent, or remodeling"',

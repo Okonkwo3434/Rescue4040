@@ -121,6 +121,8 @@ create table if not exists public.public_reports (
   picked_up_by  uuid
 );
 create index if not exists public_reports_centre_time on public.public_reports (centre, created_at);
+-- Silent SOS: an alert where the caller must not be called or texted back
+alter table public.public_reports add column if not exists silent boolean not null default false;
 
 -- =====================================================================
 -- Helper: is the signed-in user approved staff for this centre?
@@ -207,9 +209,12 @@ begin
   select count(*) into n from public.public_reports
    where phone = v_phone and v_phone <> '' and created_at > now() - interval '10 minutes';
   if n >= 5 then raise exception 'Too many reports from this number. Call 4040.'; end if;
-  insert into public.public_reports (id, centre, source, phone, name, description, address, lat, lng)
-  values (v_id, v_centre, 'web', v_phone, left(p->>'name', 120), left(p->>'description', 2000),
-          left(p->>'address', 300), (p->>'lat')::double precision, (p->>'lng')::double precision)
+  insert into public.public_reports (id, centre, source, phone, name, description, address, lat, lng, silent)
+  values (v_id, v_centre,
+          case when p->>'source' in ('ussd','sms') then p->>'source' else 'web' end,
+          v_phone, left(p->>'name', 120), left(p->>'description', 2000),
+          left(p->>'address', 300), (p->>'lat')::double precision, (p->>'lng')::double precision,
+          coalesce((p->>'silent')::boolean, false))
   on conflict (id) do nothing;
   return v_id;
 end $$;

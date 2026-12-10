@@ -16,6 +16,9 @@ Live site (once connected): **https://rescue4040.com**
 | `build/config.json` | Site settings: Supabase address and public key, centre, video relay. Empty means training mode. |
 | `build/vendor/` | The official Supabase library (v2.120.0), built into the site so it doesn't depend on an outside download. |
 | `build/countries.js` | The Country Launch Kit: all 54 African countries, the Where we operate page, the per-country setup and checklist, and the country picker in the red bar. |
+| `build/silent.js` | The Silent SOS page and its on-screen phone. |
+| `api/` | Silent SOS receivers for USSD (`/api/ussd`) and SMS (`/api/sms`), run by Vercel. `api/_menu.js` holds the \*4040# menu, shared with the website. |
+| `docs/SILENT_SOS.md` | How Silent SOS works and how to connect a USSD/SMS gateway. |
 | `supabase/schema.sql` | Tables, security rules and public functions. Run it once in Supabase. |
 | `docs/BACKEND_SETUP.md` | Step-by-step guide to going live. |
 | `build/build.py` | Applies the content clean-up, weaves the features into the app and writes `index.html`. |
@@ -69,6 +72,14 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 * **Launch kit for administrators:** pick any of Africa's 54 countries. City, currency, time zone, dialling code, map centre and languages fill in. Then set the short code, emergency agencies (and which are partners), partner hospitals, language packs and local plan prices. A launch checklist gives a readiness score, with **Go live** and **Pause**.
 * **Country picker in the red bar.** A live country shows its short code. A coming-soon country shows its local emergency numbers, and the Get help page follows suit.
 * **Separate boards:** each live country's dispatch board is its own. It opens on its own city with its own hospitals, and runs in real time without the Lagos training scenarios or board reset.
+
+### 5. Silent SOS (`#/silent`, `/api/ussd`, `/api/sms`)
+
+* **\*4040# from any phone.** Pick what is happening, type where you are, and get a reference. **\*4040\*4#** goes straight to attack or kidnap.
+* **Coded SMS:** for example `HELP SEC Allen Avenue` or `SOS Third Mainland Bridge`.
+* **Silent alerts** (attack or kidnap) arrive as P1 Critical, marked "do not call or text back". The Caller Live desk shows a red warning, and the caller link is switched off.
+* Alerts go to the live board of the caller's country, worked out from their dialling code. A country that isn't live yet tells callers to use the national emergency number.
+* A USSD/SMS gateway connects to the two receivers. See `docs/SILENT_SOS.md`.
 
 ## Training mode and live mode
 

@@ -76,3 +76,14 @@
 .r4-checkrow small{margin-left:auto;color:#8A8A8A;font-size:11px}
 .r4-checkdot{width:18px;height:18px;border-radius:50%;border:1.5px solid #555;display:grid;place-items:center;font-size:11px;color:#000;flex-shrink:0}
 .r4-checkrow.on .r4-checkdot{background:#BCED09;border-color:#BCED09}
+
+/* Silent SOS */
+.r4-phone{width:100%;max-width:300px;margin:0 auto;padding:18px;border-radius:36px;background:#1A1A1A;border:2px solid #333;box-shadow:0 20px 60px #0008}
+.r4-phone-screen{min-height:230px;border-radius:18px;background:#C8D4B8;color:#111;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.r4-phone-screen pre{margin:0;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.45}
+.r4-phone-idle{color:#556;text-align:center;margin-top:60px!important}
+.r4-phone-in{width:100%;border:1px solid #889;border-radius:8px;background:#E6EEDA;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#111}
+.r4-phone-keys{margin-top:14px;display:flex}
+.r4-codes{width:100%;margin-top:14px;border-collapse:collapse;font-size:14px}
+.r4-codes td{padding:9px 10px;border-bottom:1px solid #2A2A2A;color:#D8D8D8}
+.r4-codes code{color:#FFF44F;font-family:ui-monospace,Menlo,monospace}

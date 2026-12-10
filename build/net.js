@@ -89,7 +89,7 @@ function r4callerToBoard(u){if(!r4canDispatch()||!u||!window.__r4act)return;cons
   if(u.kind==="location"&&typeof p.lat=="number"){const pc=r4plus(p.lat,p.lng);window.__r4act({type:"R4_LOCATE",id:u.incident_id,lat:p.lat,lng:p.lng,acc:p.acc||0,plus:pc.full,address:`${pc.short} · exact spot from caller's phone (±${p.acc||"?"} m)`,ref:u.id})}
   if(u.kind==="video")window.__r4act({type:"R4_VIDEO",id:u.incident_id,on:!!p.on,ref:u.id})}
 function r4reportToBoard(r){if(!r4canDispatch()||!r||!window.__r4act)return;
-  window.__r4act({type:"CREATE_INCIDENT",id:r.id,source:"web",phone:r.phone||"Unknown",name:r.name||void 0,description:r.description,address:r.address||"",pos:typeof r.lat=="number"&&typeof r.lng=="number"?{lat:r.lat,lng:r.lng}:void 0});
+  window.__r4act({type:"CREATE_INCIDENT",id:r.id,source:r.source==="ussd"?"4040-ussd":r.source==="sms"?"4040-sms":"web",phone:r.phone||"Unknown",name:r.name||void 0,description:(r.silent?"[SILENT · DO NOT CALL OR TEXT BACK] ":"")+r.description,priority:r.silent?1:void 0,address:r.address||"",pos:typeof r.lat=="number"&&typeof r.lng=="number"?{lat:r.lat,lng:r.lng}:void 0});
   if(!r.picked_up_at)R4NET.sb.from("public_reports").update({picked_up_at:new Date().toISOString(),picked_up_by:R4NET.session&&R4NET.session.user.id}).eq("id",r.id).then(()=>{})}
 /* public side */
 async function r4callerSend(token,kind,payload){if(!R4NET.sb||!token)return!1;const{data,error}=await R4NET.sb.rpc("caller_update",{p_token:token,p_kind:kind,p_payload:payload});return!error&&data===!0}
