@@ -126,7 +126,7 @@ function R4TopBar(){r4useNet();const L=r4centres(),c=r4selCentre(),live=c&&c.sta
     r4h("optgroup",{label:"Live"},L.filter(x=>x.status==="live").map(x=>r4h("option",{key:x.id,value:x.id},r4flag(x.config.iso)+" "+x.country+(L.filter(y=>y.country===x.country).length>1?" · "+x.config.city:"")))),
     L.some(x=>x.status!=="live")?r4h("optgroup",{label:"Coming soon"},L.filter(x=>x.status!=="live").map(x=>r4h("option",{key:x.id,value:x.id},r4flag(x.config.iso)+" "+x.country+" · coming soon"))):null);
   return r4h("div",{className:"bg-[#F05D5E] text-black text-[13px] font-semibold text-center px-4 py-2 r4-topbar"},
-    live?r4h("span",null,"Partner preview of rescue4040.io · In danger right now? Call or text ",r4h("a",{href:"tel:"+c.short_code,className:"underline font-extrabold"},c.short_code)," on any network")
+    live?r4h("span",null,"Partner preview of rescue4040.com · In danger right now? Call or text ",r4h("a",{href:"tel:"+c.short_code,className:"underline font-extrabold"},c.short_code)," on any network")
       :r4h("span",null,"Rescue4040 is coming to "+(c?c.country:"your country")+". In danger now? ",nums.length?nums.map((a,i)=>r4h("span",{key:i},i?" · ":"","Call ",r4h("a",{href:"tel:"+a.phone.replace(/[^\d+]/g,""),className:"underline font-extrabold"},a.phone)," ("+a.name.replace(/\s*\(.*\)$/,"")+")")):"Call your national emergency number."),
     sel)}
 

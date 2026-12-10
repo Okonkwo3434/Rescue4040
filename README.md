@@ -2,7 +2,7 @@
 
 Crisis Response & Relief Network: rapid rescue, lasting relief. A SpacePlacers company, built for Africa and launching first in Nigeria.
 
-Live site (once connected): **https://rescue4040.io**
+Live site (once connected): **https://rescue4040.com**
 
 ## What is in this repository
 
@@ -53,7 +53,7 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 
 ### Clean-up in the same release
 
-* Contact email is now **support@rescue4040.io** (set up this mailbox before launch).
+* Contact email is now **support@rescue4040.com** (set up this mailbox before launch).
 * One response promise everywhere: **12 minutes**. The older "< 15 minutes" claims are gone.
 * Invented results removed from the government page ("Lives Saved: 156", the 25% discount, the $45,000 example). The impact dashboard is marked "Sample figures".
 * No tax-deductible claims.
@@ -90,6 +90,6 @@ Still to connect later: an SMS gateway (so "Text link to caller" sends by itself
 
 1. In Vercel, choose **Add New → Project** and import `Okonkwo3434/Rescue4040`.
 2. Framework preset: **Other**. No build command. Output directory: `.` (the repository root).
-3. Add the domain `rescue4040.io` under **Settings → Domains**.
+3. Add the domain `rescue4040.com` under **Settings → Domains**.
 
 Camera and location sharing need HTTPS, which Vercel provides.

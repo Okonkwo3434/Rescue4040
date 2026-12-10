@@ -23,7 +23,7 @@ css = (HERE / "features.css").read_text(encoding="utf-8")
 if "</script" in features or "</script" in vendor:
     sys.exit("features.js must not contain a closing script tag")
 
-EMAIL = "support@rescue4040.io"
+EMAIL = "support@rescue4040.com"
 
 EDITS = [
     # ---------- contact email ----------
@@ -177,6 +177,10 @@ for old, new, n in EDITS:
         sys.exit(f"Edit expected {n} match(es) but found {c}:\n  {old[:120]}")
     out = out.replace(old, new)
 
+# the site's domain is rescue4040.com (the compiled app still says rescue4040.io in a few places)
+n_io = out.count("rescue4040.io")
+out = out.replace("rescue4040.io", "rescue4040.com")
+
 # weave the new components into the app's module, just before the page switch
 anchor = "function uN(p){"
 if out.count(anchor) != 1:
@@ -199,4 +203,4 @@ if out.count("</head>") != 1:
 out = out.replace("</head>", f'<style id="r4-dec26">\n{css}\n</style></head>')
 
 (ROOT / "index.html").write_text(out, encoding="utf-8")
-print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied")
+print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {n_io} domain references updated")

@@ -2,7 +2,7 @@
 
 This guide is for partners: ride-hailing and logistics apps, banks and fintechs, estate and security apps, fleet and telematics providers, and insurers. It explains how a Rescue4040 SOS can sit inside your own product.
 
-> Status: this is the specification shown on rescue4040.io/#/developers. The sandbox on that page sends training alerts to the in-browser dispatch board. The hosted endpoints below go live with the Rescue4040 backend.
+> Status: this is the specification shown on rescue4040.com/#/developers. The sandbox on that page sends training alerts to the in-browser dispatch board. The hosted endpoints below go live with the Rescue4040 backend.
 
 ## How it works
 
@@ -20,7 +20,7 @@ Authorization: Bearer r4_live_…   (issued after an onboarding call and a test 
 
 ## Send an alert
 
-`POST https://api.rescue4040.io/v1/alerts`
+`POST https://api.rescue4040.com/v1/alerts`
 
 ```json
 {
@@ -52,7 +52,7 @@ Authorization: Bearer r4_live_…   (issued after an onboarding call and a test 
   "status": "received",
   "priority": "P2 Serious",
   "type": "Road crash",
-  "tracking_url": "https://rescue4040.io/#/track?id=R-99AGN7"
+  "tracking_url": "https://rescue4040.com/#/track?id=R-99AGN7"
 }
 ```
 
@@ -94,4 +94,4 @@ Alerts and locations are used only to respond to the emergency, and are handled 
 
 ## Get keys
 
-Use the form at rescue4040.io/#/developers, or write to support@rescue4040.io.
+Use the form at rescue4040.com/#/developers, or write to support@rescue4040.com.

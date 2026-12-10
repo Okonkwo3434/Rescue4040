@@ -31,7 +31,7 @@ Open **Authentication → Sign In / Providers → Email**:
 * Keep **Email** sign-in on.
 * Turn **Confirm email** off. An administrator approves every staff member anyway, and this avoids the verification-link trouble we had with Safari on SpacePlacers. If you prefer to keep it on, staff confirm their email first, then sign in.
 
-Open **Authentication → URL Configuration** and set **Site URL** to `https://rescue4040.io`.
+Open **Authentication → URL Configuration** and set **Site URL** to `https://rescue4040.com`.
 
 ## 4. Turn on Realtime (1 minute)
 
@@ -49,7 +49,7 @@ The anon key is designed to be public: the security rules from step 2 decide wha
 Choose one way to connect:
 
 * **For everyone (recommended):** put both values into `build/config.json`, run `python3 build/build.py`, and push. Every visitor's browser then connects automatically.
-* **For a quick test on one computer:** open `rescue4040.io/#/staff`, paste both values and press **Connect**. Only that browser goes live, and the same page has a button to go back to training mode.
+* **For a quick test on one computer:** open `rescue4040.com/#/staff`, paste both values and press **Connect**. Only that browser goes live, and the same page has a button to go back to training mode.
 
 ## 6. Make yourself the administrator (2 minutes)
 
@@ -111,4 +111,4 @@ Tested on a local copy of the database (46 checks, all passing):
 
 * **SMS sending:** today, "Text link to caller" opens the dispatcher's own messaging app. An SMS gateway or telco partner can send it automatically.
 * **Speech service:** this adds live transcription for African languages that browsers don't support yet.
-* **Partner API endpoints:** the `api.rescue4040.io` routes in `docs/PARTNER_API.md` will be built on this same database.
+* **Partner API endpoints:** the `api.rescue4040.com` routes in `docs/PARTNER_API.md` will be built on this same database.
