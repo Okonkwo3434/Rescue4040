@@ -15,6 +15,7 @@ Live site (once connected): **https://rescue4040.io**
 | `build/net.js` | The live connection to Supabase: shared board, staff sign-in, caller link across phones, public reports, live Track page. |
 | `build/config.json` | Site settings: Supabase address and public key, centre, video relay. Empty means training mode. |
 | `build/vendor/` | The official Supabase library (v2.120.0), built into the site so it doesn't depend on an outside download. |
+| `build/countries.js` | The Country Launch Kit: all 54 African countries, the Where we operate page, the per-country setup and checklist, and the country picker in the red bar. |
 | `supabase/schema.sql` | Tables, security rules and public functions. Run it once in Supabase. |
 | `docs/BACKEND_SETUP.md` | Step-by-step guide to going live. |
 | `build/build.py` | Applies the content clean-up, weaves the features into the app and writes `index.html`. |
@@ -62,6 +63,13 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 * Pan-African wording replaces "across Nigeria". Other African countries stay in the forms.
 * Bug fix: new browser tabs now reload the saved dispatch state. Before this, the Track page and the caller link opened empty in a new tab.
 
+### 4. Country Launch Kit (`#/countries`)
+
+* **Where we operate:** every country, shown as live or coming soon.
+* **Launch kit for administrators:** pick any of Africa's 54 countries. City, currency, time zone, dialling code, map centre and languages fill in. Then set the short code, emergency agencies (and which are partners), partner hospitals, language packs and local plan prices. A launch checklist gives a readiness score, with **Go live** and **Pause**.
+* **Country picker in the red bar.** A live country shows its short code. A coming-soon country shows its local emergency numbers, and the Get help page follows suit.
+* **Separate boards:** each live country's dispatch board is its own. It opens on its own city with its own hospitals, and runs in real time without the Lagos training scenarios or board reset.
+
 ## Training mode and live mode
 
 **Training mode** (when `build/config.json` has no Supabase details) keeps everything inside one browser. It's a complete walk-through for partners: open the Dispatch Centre in one tab and the caller link in another.
@@ -74,7 +82,7 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 * "Get help" reports from the public land on the board, and the Track page shows the reporter a limited, safe status.
 * Each country or city gets its own centre and its own board.
 
-Security rules are in `supabase/schema.sql`. They were tested on a local database: 37 checks, all passing.
+Security rules are in `supabase/schema.sql`. They were tested on a local database: 46 checks, all passing.
 
 Still to connect later: an SMS gateway (so "Text link to caller" sends by itself), a TURN relay for video on difficult mobile networks, and a speech service for African languages browsers don't yet support.
 

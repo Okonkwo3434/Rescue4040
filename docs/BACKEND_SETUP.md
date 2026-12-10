@@ -22,12 +22,7 @@ It takes about 20 minutes, and nothing needs installing.
 2. Open `supabase/schema.sql` from this repository, copy all of it, paste it in, and press **Run**.
 3. You should see "Success. No rows returned". Running it again later is safe.
 
-This creates the Lagos Dispatch Centre. To add a centre for another country, run, for example:
-
-```sql
-insert into public.centres (id, name, country, short_code, currency, timezone)
-values ('gh-accra', 'Accra Dispatch Centre', 'Ghana', '4040', 'GHS', 'Africa/Accra');
-```
+This creates the Lagos Dispatch Centre, already marked live. You add other countries later from the site itself: see "Launching another country" below.
 
 ## 3. Sign-in settings (3 minutes)
 
@@ -74,6 +69,20 @@ Each dispatcher, responder, hospital team member or relief officer signs up at *
 | dispatcher | The board for their centre; turns caller links and public reports into board updates |
 | responder, hospital, relief | The board for their centre, through their own app or portal |
 
+## Launching another country
+
+Administrators launch countries from the **Where we operate** page (`#/countries`):
+
+1. Under **Launch a new country**, choose the country and press **Start launch kit**. Its main city, currency, time zone, dialling code, map centre and main languages fill in for you, for all 54 African countries.
+2. **Agencies:** check the names and enter the emergency numbers. Confirm every number locally, because callers will see them. Tick **Partner** once an agreement is signed.
+3. **Hospitals:** add partner hospitals, with beds and specialties. Location is optional.
+4. **Languages:** a language without a pack shows "Needs a pack". Add it in Dispatch Centre, then Call Assistant, then Language packs.
+5. **Plans & prices:** type today's exchange rate to get suggested local prices, then round them.
+6. **Checklist:** five items tick themselves. Tick the rest as each is done.
+7. Press **Go live** at 100% readiness (or earlier, after a warning). **Pause** takes a country off live.
+
+The public chooses their country in the red bar. A **coming soon** country shows its local emergency numbers, and reports to it are refused. A **live** country shows its short code, and reports go to its own board only. To staff a new country, approve its team with that country's centre. Their board opens on their own city, with the hospitals from the kit, in real time, without the Lagos training scenarios.
+
 ## 8. Video on mobile networks (recommended before launch)
 
 The caller's video goes straight from their phone to the dispatcher's screen. On many mobile networks this needs a **TURN relay** to get through. Use a TURN service (for example Metered, Twilio or Cloudflare Calls) and add its details to `build/config.json`:
@@ -89,11 +98,11 @@ Without TURN, the dispatcher still gets a fresh picture from the caller's camera
 
 ## What is protected, and how
 
-Tested on a local copy of the database (37 checks, all passing):
+Tested on a local copy of the database (46 checks, all passing):
 
 * The public can **only** report an emergency, send location and video status through a valid caller link, and see a limited status of their own emergency. That status has no names, phone numbers, addresses or notes.
 * Signing up gives no access at all until an administrator approves you.
-* Staff only see the board for their own centre, apart from admins.
+* Staff only see the board for their own centre, apart from admins. Only admins can add a country or switch it live.
 * Caller links use a long random secret and expire after 6 hours.
 * One phone number can send at most 5 reports in 10 minutes.
 * Signing out clears the board from that browser, which matters on shared computers.

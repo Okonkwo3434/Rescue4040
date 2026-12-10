@@ -32,6 +32,15 @@ insert into public.centres (id, name, country, short_code, currency, timezone)
 values ('ng-lagos', 'Lagos Dispatch Centre', 'Nigeria', '4040', 'NGN', 'Africa/Lagos')
 on conflict (id) do nothing;
 
+-- Country launch kit: each centre has a launch status and its settings
+-- (city, map, agencies, hospitals, languages, local prices, checklist).
+alter table public.centres add column if not exists status text not null default 'setting-up';
+alter table public.centres add column if not exists config jsonb not null default '{}'::jsonb;
+alter table public.centres drop constraint if exists centres_status_check;
+alter table public.centres add constraint centres_status_check check (status in ('setting-up','ready','live'));
+-- Lagos is the launch centre
+update public.centres set status = 'live' where id = 'ng-lagos' and config = '{}'::jsonb;
+
 -- ---------- staff: approved team members ----------
 create table if not exists public.staff (
   user_id     uuid primary key references auth.users (id) on delete cascade,
@@ -189,6 +198,9 @@ begin
   if v_id !~ '^R-[A-Z0-9]{4,12}$' then raise exception 'Bad id'; end if;
   v_centre := coalesce(nullif(p->>'centre',''), (select id from public.centres where active order by created_at limit 1));
   if not exists (select 1 from public.centres where id = v_centre and active) then raise exception 'Unknown centre'; end if;
+  if not exists (select 1 from public.centres where id = v_centre and status = 'live') then
+    raise exception 'Rescue4040 is not live in this country yet. Call your national emergency number.';
+  end if;
   v_phone := left(coalesce(p->>'phone',''), 32);
   if length(coalesce(p->>'description','')) < 3 then raise exception 'Describe the emergency'; end if;
   -- simple abuse guard: at most 5 reports from one number in 10 minutes

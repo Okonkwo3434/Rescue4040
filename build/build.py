@@ -13,7 +13,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = (HERE / "features.js").read_text(encoding="utf-8") + "\n" + (HERE / "net.js").read_text(encoding="utf-8")
+features = "\n".join((HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js"))
 vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
 import json
 cfg_path = HERE / "config.json"
@@ -134,6 +134,33 @@ EDITS = [
     ("building safer communities across Nigeria through", "building safer communities across Africa through", 1),
     ("vessel, or facility anywhere in Nigeria", "vessel, or facility anywhere we operate", 1),
     ('"Join Nigeria\'s emergency tow &"', '"Join Africa\'s emergency tow &"', 1),
+
+    # ---------- country launch kit (build/countries.js) ----------
+    ('e.jsxs("div",{className:"bg-[#F05D5E] text-black text-[13px] font-semibold text-center px-4 py-2",children:["Partner preview of rescue4040.io · In danger right now? Call or text"," ",e.jsx("a",{href:"tel:4040",className:"underline font-extrabold",children:"4040"})," on any network"]})',
+     'e.jsx(R4TopBar,{})', 1),
+    ('g=[["4040","Rescue4040 dispatch","tel:4040"],', 'g=r4numbers([["4040","Rescue4040 dispatch","tel:4040"],', 1),
+    ('["0803 200 3557","Federal Fire Service","tel:08032003557"]];', '["0803 200 3557","Federal Fire Service","tel:08032003557"]]);', 1),
+    ('e.jsx("path",{d:`M0 ${lt*.86} C', 'r4lagos()&&e.jsx("path",{d:`M0 ${lt*.86} C', 1),
+    ('e.jsx("path",{d:`M${ft*.36} ${lt*.62} C', 'r4lagos()&&e.jsx("path",{d:`M${ft*.36} ${lt*.62} C', 1),
+    ('q1.map(h=>{const x=Px.find(g=>g.name===h);', '(r4lagos()?q1:[]).map(h=>{const x=Px.find(g=>g.name===h);', 1),
+    ('{pos:v1,name:"Lagos (location to be confirmed)",approximate:!0}', '{pos:{...v1},name:r4cityName()+" (location to be confirmed)",approximate:!0}', 1),
+    ('"live","developers","staff"],Np=', '"live","developers","staff","countries"],Np=', 1),
+    ('switch(n){case"staff":return e.jsx(R4Staff,{});', 'switch(n){case"staff":return e.jsx(R4Staff,{});case"countries":return e.jsx(R4Countries,{});', 1),
+    ('const R4MAP={"developers":"telco4040",', 'const R4MAP={"countries":"about","developers":"telco4040",', 1),
+    ('{r:"developers",label:"4040 in your app"},', '{r:"developers",label:"4040 in your app"},{r:"countries",label:"Where we operate"},', 1),
+    ('["my-circle","My Circle"],["developers","4040 in your app"]]', '["my-circle","My Circle"],["developers","4040 in your app"],["countries","Where we operate"]]', 1),
+
+    ('children:"Call or text 4040 on MTN, Airtel, Glo or 9mobile. A Rescue4040 dispatcher answers at once and sends the nearest responders. Free, from any phone, with no data or app needed."}',
+     'children:r4reachLine("Call or text 4040 on MTN, Airtel, Glo or 9mobile. A Rescue4040 dispatcher answers at once and sends the nearest responders. Free, from any phone, with no data or app needed.")}', 1),
+    ('accent:"Then share where you are.",children:"Call or text 4040 from any phone on any network. A dispatcher answers at once. While you talk, use this page to find your exact location and read it out."}),',
+     'accent:"Then share where you are.",children:"Call or text 4040 from any phone on any network. A dispatcher answers at once. While you talk, use this page to find your exact location and read it out."}),e.jsx(R4HelpLocal,{}),', 1),
+
+    # ---------- live board: real time, no training scenarios or board reset ----------
+    ('e.jsxs("button",{className:Ue.lemon,onClick:()=>$1(r),children:[', 'r4training()&&e.jsxs("button",{className:Ue.lemon,onClick:()=>$1(r),children:[', 1),
+    (']}),h?e.jsxs("span",{className:"inline-flex gap-2",children:[e.jsx("button",{className:Ue.red,onClick:()=>{r({type:"RESET"})',
+     ']}),!r4training()?null:h?e.jsxs("span",{className:"inline-flex gap-2",children:[e.jsx("button",{className:Ue.red,onClick:()=>{r({type:"RESET"})', 1),
+    ('children:[1,6,20,60].map(j=>e.jsx("option",{value:j,className:"bg-black"', 'children:(r4training()?[1,6,20,60]:[1]).map(j=>e.jsx("option",{value:j,className:"bg-black"', 1),
+    ('children:"Command centre · simulated incidents for training and partner walk-throughs"', 'children:r4training()?"Command centre · simulated incidents for training and partner walk-throughs":"Live board · "+((r4boardCentre()||{}).name||"Dispatch Centre")', 1),
 
     # ---------- partner page: remove SpacePlacers listing language ----------
     ('"Asset owners listing properties, spaces, and physical facilities for sale, rent, or remodeling"',

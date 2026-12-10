@@ -33,7 +33,7 @@ async function r4netInit(){
   try{R4NET.sb=globalThis.R4Supa.createClient(c.url,c.key,{auth:{persistSession:!0,autoRefreshToken:!0,storageKey:"rescue4040-auth"}})}catch(x){R4NET.status="error";R4NET.error="Bad Supabase address or key.";r4emit();return}
   R4NET.status="connecting";r4emit();
   const sb=R4NET.sb;
-  sb.from("centres").select("id,name,country,short_code,currency").then(({data})=>{R4NET.centres=data||[];r4emit()});
+  await r4refreshCentres();
   const{data}=await sb.auth.getSession();R4NET.session=data?data.session:null;
   sb.auth.onAuthStateChange((ev,s)=>{const was=R4NET.session&&R4NET.session.user.id,now=s&&s.user.id;R4NET.session=s;if(was!==now)r4loadStaff()});
   await r4loadStaff();
@@ -46,7 +46,7 @@ async function r4loadStaff(){
   if(error){R4NET.status="error";R4NET.error=error.message;r4emit();return}
   R4NET.staff=st||null;
   if(!st){const{data:rq}=await sb.from("staff_requests").select("*").eq("user_id",uid).maybeSingle();R4NET.request=rq||null;R4NET.status="pending";r4emit();return}
-  R4NET.centre=st.centre;R4NET.status="staff";r4emit();
+  R4NET.centre=st.centre;r4applyGeo();R4NET.status="staff";r4emit();
   if(st.active)r4startOps();
 }
 async function r4startOps(){
@@ -55,7 +55,7 @@ async function r4startOps(){
   try{
     const{data:snap}=await sb.from("ops_snapshots").select("state,last_event_id").eq("centre",c).maybeSingle();
     if(snap&&snap.state&&Array.isArray(snap.state.incidents)){(snap.state.r4aids||[]).forEach(a=>r4seen.add(a));window.__r4load(snap.state);R4NET.lastEventId=snap.last_event_id||0}
-    else{const s=JSON.parse(JSON.stringify(window.__r4snap()));s.incidents=[];s.cases=[];s.r4aids=[];(s.units||[]).forEach(u=>{u.incidentId=void 0;u.leg=void 0;u.status="available"});window.__r4load(s);R4NET.lastEventId=0;await r4saveSnap(!0)}
+    else{const s=JSON.parse(JSON.stringify(window.__r4snap()));s.incidents=[];s.cases=[];s.r4aids=[];(s.units||[]).forEach(u=>{u.incidentId=void 0;u.leg=void 0;u.status="available"});const cen=r4boardCentre();s.simSpeed=1;if(cen&&cen.id!=="ng-lagos"){s.units=[];s.members=[];s.ledger=[];s.hospitals=r4kitHospitals(cen)}window.__r4load(s);R4NET.lastEventId=0;await r4saveSnap(!0)}
     let from=R4NET.lastEventId;
     for(;;){const{data:ev}=await sb.from("ops_events").select("id,action").eq("centre",c).gt("id",from).order("id").limit(500);if(!ev||!ev.length)break;for(const e1 of ev){window.__r4recv(e1.action);from=e1.id}R4NET.lastEventId=from;if(ev.length<500)break}
     const ch=sb.channel("ops:"+c)
@@ -93,7 +93,7 @@ function r4reportToBoard(r){if(!r4canDispatch()||!r||!window.__r4act)return;
   if(!r.picked_up_at)R4NET.sb.from("public_reports").update({picked_up_at:new Date().toISOString(),picked_up_by:R4NET.session&&R4NET.session.user.id}).eq("id",r.id).then(()=>{})}
 /* public side */
 async function r4callerSend(token,kind,payload){if(!R4NET.sb||!token)return!1;const{data,error}=await R4NET.sb.rpc("caller_update",{p_token:token,p_kind:kind,p_payload:payload});return!error&&data===!0}
-const r4pub=n=>a=>{if(r4live()&&!r4isStaff()){R4NET.sb.rpc("submit_report",{p:{id:a.id,centre:r4cfg().centre,phone:a.phone,name:a.name,description:a.description,address:a.address,lat:a.pos?a.pos.lat:null,lng:a.pos?a.pos.lng:null}}).then(({error})=>{if(error){try{sessionStorage.setItem("r4-report-error",error.message)}catch{}}})}else n(a)};
+const r4pub=n=>a=>{if(r4live()&&!r4isStaff()){try{sessionStorage.removeItem("r4-report-error")}catch{}const sc=r4selCentre();R4NET.sb.rpc("submit_report",{p:{id:a.id,centre:sc?sc.id:r4cfg().centre,phone:a.phone,name:a.name,description:a.description,address:a.address,lat:a.pos?a.pos.lat:null,lng:a.pos?a.pos.lng:null}}).then(({error})=>{if(error){try{sessionStorage.setItem("r4-report-error",error.message)}catch{}}})}else n(a)};
 /* live video/text channel: Supabase Realtime when live, BroadcastChannel in training mode */
 function r4liveChan(key){
   if(!R4NET.sb)return r4chan();
@@ -114,7 +114,7 @@ function R4TrackLive(){
   return r4h("section",{className:"mx-auto max-w-3xl px-4 sm:px-6 py-14"},
     r4h("p",{className:"r4-k",style:{color:R4C.red}},"Track help · "+id),
     r4h("h1",{className:"text-4xl sm:text-5xl tracking-tight mb-3"},t?"Help is on the way.":"Connecting to dispatch…"),
-    r4h("p",{className:"text-[#B8B8B8] mb-8"},t?"This page updates by itself. Keep your phone on, and call 4040 if anything changes.":miss>2?"We have not found this emergency yet. If you are in danger, call 4040 now.":"One moment while we find your emergency."),
+    r4h("p",{className:"text-[#B8B8B8] mb-8"},!t&&(()=>{try{return sessionStorage.getItem("r4-report-error")}catch{return""}})()?sessionStorage.getItem("r4-report-error"):t?"This page updates by itself. Keep your phone on, and call 4040 if anything changes.":miss>2?"We have not found this emergency yet. If you are in danger, call 4040 now.":"One moment while we find your emergency."),
     t?r4h("ol",{className:"r4-hooks",style:{marginBottom:20}},steps.map(([l,at],i)=>r4h("li",{key:i,className:at?"on":""},r4h("span",null,l),r4h("span",null,at&&at>1e6?r4time(at):at?"✓":"waiting")))):null,
     t&&t.units&&t.units.length?r4h("div",{className:"r4-desk-card",style:{marginBottom:20}},r4h("p",{className:"r4-k"},"Who is coming"),r4h("ul",{className:"r4-feat",style:{margin:0}},t.units.map((u,i)=>r4h("li",{key:i},r4h("span",{style:{color:R4C.lemon}},"●"),r4h("span",null,r4h("b",{className:"text-white"},UL[u.kind]||u.kind),u.status?" · "+String(u.status).replace(/-/g," "):""))))):null,
     r4h("a",{href:"tel:4040",className:"r4-btn",style:{background:R4C.red}},"Call 4040"));
