@@ -1,0 +1,55 @@
+/* Rescue4040 · December 2026 features (Caller Live, Call Assistant, Partner API) */
+.r4-tab-on{color:#000!important;background:#BCED09;border-color:#BCED09}
+.r4-langs{display:flex;flex-wrap:wrap;gap:8px}
+.r4-langs .r4-tab{padding:8px 12px;font-size:13px}
+
+/* caller page */
+.r4-livestep{display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:22px;border:1.5px solid;background:#0F0F0F;margin-bottom:16px}
+.r4-livestep-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#000;flex-shrink:0}
+.r4-plusbig{font-family:ui-monospace,Menlo,monospace;font-size:40px;font-weight:700;letter-spacing:.06em;color:#BCED09;line-height:1.1}
+.r4-livecam{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid #2A2A2A;max-width:520px}
+.r4-livecam video{width:100%;display:block;max-height:60vh;object-fit:cover}
+.r4-livebadge{position:absolute;top:10px;left:10px;background:#F05D5E;color:#000;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:8px}
+
+/* dispatch desk */
+.r4-desk{background:#0B0B0B;border:1.5px solid #2A2A2A;border-radius:20px;padding:22px;color:#fff}
+.r4-desk-grid{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:1024px){.r4-desk-grid{grid-template-columns:280px minmax(0,1fr)}}
+.r4-desk-list{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.r4-desk-item{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid #2A2A2A;background:#111;color:#fff;cursor:pointer}
+.r4-desk-item.on{border-color:#F05D5E;background:#1A1010}
+.r4-desk-item b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.r4-desk-item small{display:block;color:#B8B8B8;font-size:12px;line-height:1.4;overflow:hidden;text-overflow:ellipsis}
+.r4-desk-dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.r4-desk-cols{display:grid;gap:14px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:900px){.r4-desk-cols{grid-template-columns:1fr 1fr}}
+.r4-desk-card{padding:18px;border-radius:16px;border:1.5px solid #2A2A2A;background:#111;min-width:0}
+.r4-desk-video{position:relative;margin-top:14px;border-radius:16px;overflow:hidden;background:#000;border:1px solid #2A2A2A;aspect-ratio:16/9;display:grid;place-items:center}
+.r4-desk-video video,.r4-desk-video img{width:100%;height:100%;object-fit:contain;display:block}
+.r4-desk-empty{display:grid;gap:6px;text-align:center;color:#8A8A8A;font-size:14px;padding:20px}
+.r4-desk-empty b{color:#fff;font-size:16px}
+
+/* call assistant */
+.r4-transcript{min-height:220px;max-height:360px;overflow-y:auto;display:grid;gap:10px;align-content:start;padding:4px}
+.r4-tline{display:flex;gap:10px;align-items:flex-start}
+.r4-tlang{flex-shrink:0;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#000;background:#BCED09;border-radius:6px;padding:3px 7px;margin-top:2px}
+.r4-tsrc{margin:0;color:#fff;font-size:15px}
+.r4-ten{margin:2px 0 0;color:#BCED09;font-size:14px}
+.r4-alert{background:#F05D5E;color:#000;border-radius:16px;padding:16px 18px}
+.r4-cpr{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px}
+.r4-packs{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.r4-packs{grid-template-columns:1fr 1fr}}
+@media(min-width:1200px){.r4-packs{grid-template-columns:1fr 1fr 1fr}}
+.r4-pack{display:grid;gap:6px;padding:14px;border-radius:14px;border:1px solid #2A2A2A;background:#0B0B0B}
+.r4-pack b{font-size:16px}
+.r4-pack small{color:#B8B8B8;font-size:12px}
+
+/* partner API page */
+.r4-code{position:relative;background:#050505;border:1px solid #2A2A2A;border-radius:14px;overflow:hidden}
+.r4-code pre{margin:0;padding:16px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;color:#D8D8D8;white-space:pre}
+.r4-code-copy{position:absolute;top:8px;right:8px;background:#1A1A1A;border:1px solid #2A2A2A;color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:4px 10px;cursor:pointer}
+.r4-hooks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.r4-hooks li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid #2A2A2A;color:#8A8A8A;font-size:13px}
+.r4-hooks li.on{border-color:#FF715B;color:#fff}
+.r4-hooks code{font-family:ui-monospace,Menlo,monospace}
+@media(min-width:1024px){.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
