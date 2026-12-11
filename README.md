@@ -18,6 +18,10 @@ Live site (once connected): **https://rescue4040.com**
 | `build/countries.js` | The Country Launch Kit: all 54 African countries, the Where we operate page, the per-country setup and checklist, and the country picker in the red bar. |
 | `build/silent.js` | The Silent SOS page and its on-screen phone. |
 | `build/partners.js` | Cover my parents, Trust & compliance, the Partner centre and walk-through, and the Team inbox. |
+| `build/public.js` | The public-site restructure: home doors, the Who we serve page with every revenue line, the technical pack links, and photo slots. |
+| `build/public_edits.py` | The text edits for the public-site restructure (menus, home page, caller-voice copy, removed claims). |
+| `build/pack.py` | Builds the technical pack: `rescue4040-technical-pack.html` and `.pdf` at the top of the repo. |
+| `images/` | Real photos for the site. See `images/README.md` for every slot and its file name. |
 | `api/` | Silent SOS receivers for USSD (`/api/ussd`) and SMS (`/api/sms`), run by Vercel. `api/_menu.js` holds the \*4040# menu, shared with the website. |
 | `docs/SILENT_SOS.md` | How Silent SOS works and how to connect a USSD/SMS gateway. |
 | `supabase/schema.sql` | Tables, security rules and public functions. Run it once in Supabase. |
@@ -29,8 +33,20 @@ Live site (once connected): **https://rescue4040.com**
 ## Rebuild
 
 ```bash
-python3 build/build.py
+python3 build/build.py     # the site (index.html)
+python3 build/pack.py      # the technical pack (HTML and PDF), when its content changes
 ```
+
+Rescue4040 is a React app. The compiled app lives in `build/original.html`; the build weaves the newer React components (`build/*.js`) into it and writes one `index.html` that Vercel serves.
+
+## Public site, December 2026
+
+* **The person in danger comes first.** The home page opens with "Call or text 4040", a Call button, Silent SOS and Get help online, then three quick doors: calling for someone else, can't speak safely, and sharing your exact spot.
+* **Who we serve (`#/cover`)** sets out each group (families, businesses, government, people who cannot pay, families abroad), what they get, how each one pays, and all eleven revenue lines.
+* **Staff tools are off the public menus.** Dispatch Centre, Responder app, Hospital portal, Relief desk, Team inbox and the country launch kit are reached from **Staff sign-in** (footer). Partners still see them through the walk-through in the Partner centre.
+* **Copy speaks to the caller.** Home cards, How 4040 works and the drone page describe what the person experiences. Unproven figures (2–4 minute arrival, 99.2% success, 25–30% savings, 3-day processing) are removed or marked as design targets.
+* **Technical pack.** The six-phase blueprint is a downloadable pack for partners and investors (`/rescue4040-technical-pack.pdf`, also as a web page), linked from the Partner centre and the top of `#/blueprint`.
+* **Photos.** Every illustration has a slot for a real photo. Drop a file named after the slot into `images/` and rebuild.
 
 Every edit in `build.py` states how many times its text must appear in the app. If anything doesn't match, the build stops and changes nothing.
 

@@ -128,3 +128,15 @@
 .r4-door-wide>span>.r4-chip{align-self:flex-start}
 .r4-door-wide b{font-size:24px;letter-spacing:-.01em}
 .r4-door-wide i{font-style:normal;font-weight:800;color:#FF715B}
+
+/* ---------- Who we serve · revenue lines (build/public.js) ---------- */
+.r4-lines{border:1px solid #2A2A2A;border-radius:18px;overflow:hidden}
+.r4-line{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr);gap:16px;padding:14px 20px;border-top:1px solid #1E1E1E;font-size:14px;color:#B8B8B8}
+.r4-line:first-child{border-top:0}
+.r4-line b{color:#fff;font-weight:600}
+.r4-line i{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:10px;vertical-align:middle}
+.r4-line-head{background:#111;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8A8A8A}
+@media (max-width:760px){.r4-line{grid-template-columns:1fr;gap:4px}.r4-line-head{display:none}}
+
+/* real photos in their slots */
+img.r4-photo{object-fit:cover;width:100%;display:block}

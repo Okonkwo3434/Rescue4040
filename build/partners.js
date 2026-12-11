@@ -245,6 +245,7 @@ function R4Partners(){r4useNet();const demo=r4demo();
         r4h("p",{className:"r4-muted",style:{fontSize:12,marginTop:12}},"Tip: open the Dispatch Centre in one tab and the Responder app or Hospital portal in another, and watch them update together.")),
       r4h("ol",{className:"r4-tour"},R4_TOUR.map(([r,t,b,inDemo],i)=>r4h("li",{key:r},r4h("span",{className:"r4-tour-n"},i+1),r4h("span",null,r4h("b",null,t),r4h("small",null,b)),
         r4h("button",{type:"button",className:"r4-mini",onClick:()=>{inDemo&&!demo&&r4live()?r4startDemo(r):(window.location.hash="#/"+r)}},"Open")))))),
+    e.jsx(R4PackCard,{}),
     r4sec(e.jsx(jd,{color:R4C.lemon,children:"Where you fit"}),r4h2("Ten ways to join the network."),
       r4h("div",{className:"r4-ptypes"},R4_PTYPES.map(([t,b,r,c])=>r4h("a",{key:t,href:jt(r),className:"r4-ptype",style:{"--c":c}},r4h("b",null,t),r4h("span",null,b),r4h("i",null,"Learn more →"))))),
     r4sec(r4h("div",{className:"grid lg:grid-cols-2 gap-10 items-start"},

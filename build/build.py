@@ -13,7 +13,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
+features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
 vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
 import json
 cfg_path = HERE / "config.json"
@@ -209,12 +209,26 @@ EDITS = [
      'e.jsx(R4ParentsDoor,{}),e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-10 flex flex-wrap items-center justify-between gap-4",children:[e.jsx("p",{className:"text-[#B8B8B8] m-0",children:"Run an ambulance', 1),
 ]
 
+sys.path.insert(0, str(HERE))
+from public_edits import PUBLIC_EDITS, NEW_D1
+EDITS += PUBLIC_EDITS
+
 out = src
 for old, new, n in EDITS:
     c = out.count(old)
     if c != n:
         sys.exit(f"Edit expected {n} match(es) but found {c}:\n  {old[:120]}")
     out = out.replace(old, new)
+
+# home "who comes for you" cards, in the caller's words (December 2026)
+a, b = out.find("d1=[{n:\"01\""), out.find(",u1=[")
+if a < 0 or b < a or out.count("d1=[{n:\"01\"") != 1:
+    sys.exit("home network cards (d1) not found once")
+out = out[:a] + NEW_D1 + out[b + len(",u1=["):]
+
+# real photos: every file in /images becomes available to its slot
+IMG = ROOT / "images"
+photos = {f.stem: f.name for f in sorted(IMG.glob("*")) if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")} if IMG.exists() else {}
 
 # the site's domain is rescue4040.com (the compiled app still says rescue4040.io in a few places)
 n_io = out.count("rescue4040.io")
@@ -228,6 +242,7 @@ out = out.replace(anchor, features + "\n" + anchor)
 
 # Supabase library and site settings, loaded before the app
 head_scripts = (
+    "<script>window.R4_PHOTOS=" + json.dumps(photos) + ";</script>\n"
     "<script>window.R4_CONFIG=" + json.dumps({k: cfg.get(k, "") for k in ("supabaseUrl", "supabaseAnonKey", "centre")} | ({"ice": cfg["ice"]} if cfg.get("ice") else {})) + ";</script>\n"
     "<script>" + vendor + "</script>\n"
 )
@@ -242,4 +257,4 @@ if out.count("</head>") != 1:
 out = out.replace("</head>", f'<style id="r4-dec26">\n{css}\n</style></head>')
 
 (ROOT / "index.html").write_text(out, encoding="utf-8")
-print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {n_io} domain references updated")
+print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {n_io} domain references updated · {len(photos)} photos")
