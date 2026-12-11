@@ -126,11 +126,11 @@ function R4Gate({route}){const N=r4useNet();
     r4h("p",{className:"r4-k",style:{color:R4C.red}},"Staff only"),
     r4h("h1",{className:"text-4xl sm:text-5xl tracking-tight mb-4"},"Please sign in to continue."),
     r4h("p",{className:"text-[#B8B8B8] mb-6"},N.status==="pending"?"Your account is waiting for an administrator to approve it. You will get access as soon as they do.":N.status==="connecting"?"Connecting to the dispatch centre…":"The "+({dispatch:"Dispatch Centre",responder:"Responder app","hospital-portal":"Hospital portal","relief-cases":"Relief case desk"}[route]||"page")+" holds live emergencies, so only approved Rescue4040 staff can open it."),
-    N.status!=="connecting"?r4h("div",{className:"flex flex-wrap gap-3"},r4h("a",{href:jt("staff"),className:"r4-btn",style:{background:R4C.red}},"Staff sign-in"),N.status!=="pending"?r4h("button",{type:"button",className:"r4-btn",style:{background:R4C.lemon},onClick:()=>r4startDemo(route)},"Open the partner walk-through"):null):null,
-    N.status!=="connecting"&&N.status!=="pending"?r4h("p",{className:"r4-muted",style:{fontSize:13,marginTop:14}},"Partners: the walk-through shows this page with training data, in your browser only."):null)}
+    r4h("div",{className:"flex flex-wrap gap-3"},r4h("a",{href:jt("staff"),className:"r4-btn",style:{background:R4C.red}},"Staff sign-in")),
+    r4h("p",{className:"r4-muted",style:{fontSize:13,marginTop:14}},"Not staff? In an emergency, call or text 4040. Partners can see a training copy from the ",r4h("a",{href:jt("partners"),className:"text-white"},"Partner centre"),"."))}
 
 /* ---------- small status pill for staff ---------- */
-function R4NetPill(){const N=r4useNet();if(!r4live()||N.status==="public"||N.status==="off")return null;
+function R4NetPill(){const N=r4useNet();if(!r4live()||N.status==="public"||N.status==="off"||!N.session)return null;
   const c=N.status==="live"&&N.rt==="SUBSCRIBED"?R4C.lemon:N.status==="error"?R4C.red:R4C.orange;
   const cn=(N.centres.find(x=>x.id===N.centre)||{}).name||N.centre;
   const label=N.status==="live"?(N.rt==="SUBSCRIBED"?"Live · "+cn:"Reconnecting…"):N.status==="pending"?"Waiting for approval":N.status==="error"?"Connection problem":"Connecting…";
@@ -191,7 +191,7 @@ function R4Staff(){
       r4h("div",{className:"flex flex-wrap items-center justify-between gap-3"},r4h("div",null,r4h("p",{className:"r4-k",style:{marginBottom:4}},"Signed in"),r4h("h2",{className:"text-2xl m-0"},N.staff.full_name||N.session.user.email),
         r4h("p",{className:"r4-muted"},N.staff.role+" · "+cn)),out),
       r4h("div",{className:"flex flex-wrap gap-2 mt-4"},r4h("span",{className:"r4-live",style:N.status==="live"&&N.rt==="SUBSCRIBED"?{}:{color:R4C.orange,borderColor:R4C.orange+"55"}},r4h("i",{style:N.status==="live"&&N.rt==="SUBSCRIBED"?{}:{background:R4C.orange}}),N.status==="live"?(N.rt==="SUBSCRIBED"?"Live board connected":"Reconnecting…"):N.status),
-        R4_OPS_ROUTES.map(r=>r4h("a",{key:r,href:jt(r),className:"r4-mini"},{dispatch:"Dispatch Centre",responder:"Responder app","hospital-portal":"Hospital portal","relief-cases":"Relief case desk"}[r]))),
+        [...R4_OPS_ROUTES,"inbox","countries"].map(r=>r4h("a",{key:r,href:jt(r),className:"r4-mini"},{dispatch:"Dispatch Centre",responder:"Responder app","hospital-portal":"Hospital portal","relief-cases":"Relief case desk",inbox:"Team inbox",countries:"Country launch kit"}[r]))),
       N.error?r4h("p",{className:"text-sm mt-3 mb-0",style:{color:R4C.orange}},N.error):null,note),
     N.staff.role==="admin"?r4h("div",{className:"r4-sheet",style:{borderColor:"#2A2A2A",maxWidth:"none",marginTop:16}},
       r4h("p",{className:"r4-k"},"Waiting for approval · "+team.reqs.length),
