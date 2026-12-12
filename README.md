@@ -19,6 +19,9 @@ Live site (once connected): **https://rescue4040.com**
 | `build/silent.js` | The Silent SOS page and its on-screen phone. |
 | `build/partners.js` | Cover my parents, Trust & compliance, the Partner centre and walk-through, and the Team inbox. |
 | `build/public.js` | The public-site restructure: home doors, the Who we serve page with every revenue line, the technical pack links, and photo slots. |
+| `build/venue.js` | Protected Venue (`#/venue`): the carousel (Protected venues, Protected events, Cover my parents, Out and About), venue plans and sign-up, one-off event cover. All placeholder USD prices are in `R4_VPRICE` at the top. |
+| `build/prices.js` | The Admin Portal price editor (`#/prices`) and the price store every page reads. |
+| `build/deploy.js` | Bring 4040 to your state (`#/deploy`), the video wall (`#/wall`), and the Deployment and Video wall tabs in the launch kit. |
 | `build/public_edits.py` | The text edits for the public-site restructure (menus, home page, caller-voice copy, removed claims). |
 | `build/pack.py` | Builds the technical pack: `rescue4040-technical-pack.html` and `.pdf` at the top of the repo. |
 | `images/` | Real photos for the site. See `images/README.md` for every slot and its file name. |
@@ -42,7 +45,7 @@ Rescue4040 is a React app. The compiled app lives in `build/original.html`; the 
 ## Public site, December 2026
 
 * **The person in danger comes first.** The home page opens with "Call or text 4040", a Call button, Silent SOS and Get help online, then three quick doors: calling for someone else, can't speak safely, and sharing your exact spot.
-* **Who we serve (`#/cover`)** sets out each group (families, businesses, government, people who cannot pay, families abroad), what they get, how each one pays, and all eleven revenue lines.
+* **Who we serve (`#/cover`)** sets out each group (families, businesses, government, people who cannot pay, families abroad), what they get, how each one pays, and all twelve revenue lines.
 * **Staff tools are off the public menus.** Dispatch Centre, Responder app, Hospital portal, Relief desk, Team inbox and the country launch kit are reached from **Staff sign-in** (footer). Partners still see them through the walk-through in the Partner centre.
 * **Copy speaks to the caller.** Home cards, How 4040 works and the drone page describe what the person experiences. Unproven figures (2–4 minute arrival, 99.2% success, 25–30% savings, 3-day processing) are removed or marked as design targets.
 * **Technical pack.** The six-phase blueprint is a downloadable pack for partners and investors (`/rescue4040-technical-pack.pdf`, also as a web page), linked from the Partner centre and the top of `#/blueprint`.
@@ -104,6 +107,32 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 * **Trust & compliance (`#/trust`).** Company facts, the office (Greenland Estate, Lekki, Lagos, used for now), a regulatory map (NCC, NCAA, NDPC, health, NEMA and SEMAs, CBN through Linili, other countries), data protection, safety and quality, and Relief Fund governance. Also includes a compliance-pack request form and a "Raise a concern" form, which can be sent anonymously.
 * **Partner centre (`#/partners`).** Ten partner types, how onboarding works, service standards and an enquiry form. The **partner walk-through** opens the Dispatch Centre, Responder app, Hospital portal and Relief desk with training data in the visitor's own browser, so partners can click through the live site without a staff account. A green bar marks it, and nothing reaches the live board.
 * **Team inbox (`#/inbox`, staff only).** Every form on the site, every plan sign-up and every Cover my parents request is saved through `submit_message()`. Staff read messages, reply by email and mark them done. If the database can't be reached, the visitor's email app opens to support@rescue4040.com instead. To set it up, run `supabase/migrations-2026-12-10-team-inbox.sql` once in Supabase. It is already included in `schema.sql`.
+
+### 7. Protected Venue (`#/venue`)
+
+* **In the menu bar**, in place of Cover my parents (which stays in the footer, on Who we serve and in the carousel).
+* **A carousel** at the top with five ways to be covered: Protected venues (monthly), Protected events (one-off), Communities and IDP camps (sponsored), Cover my parents and Out and About (a member add-on).
+* **Venue plans:** Community, Standard and Premier, monthly or yearly (ten months). Venue types include communities and IDP camps. Sign-ups go to the Team inbox; no payment until after the mapping visit.
+* **Protected events:** three levels per event day, with a discount for subscribing venues. Requests go to the Team inbox.
+* **Communities and IDP camps:** sponsored cover by site size, paid by a government agency, NGO, humanitarian agency, company or faith group, so residents pay nothing. Sponsor enquiries go to the Team inbox.
+* **Out and About:** a monthly add-on for members.
+
+### 8. Price editor in the Admin Portal (`#/prices`)
+
+* Administrators open it from **Staff sign-in → Price editor**. It sets every Protected Venue price and every Cover my parents price in USD, GBP, EUR and CAD.
+* **Live mode:** prices save to Supabase (table `site_prices`) and show for every visitor at once, with no rebuild. Anyone can read them; only an administrator can change them. Run `supabase/migrations-2026-12-12-site-prices.sql` once in Supabase (it is also in `schema.sql`).
+* **Training mode:** prices save to the browser only.
+* Defaults live in `R4_VPRICE` (`build/venue.js`) and `R4_PPLANS` (`build/partners.js`). Reset to defaults is one button.
+
+### 9. States and provinces join at their own pace (`#/deploy`, `#/wall`)
+
+* **Bring 4040 to your state (`#/deploy`, in More and the footer).** Any state, province, region or county in any of Africa's 54 countries can plan and sign up. States are listed for Nigeria (36 and the FCT), Ghana, Kenya, South Africa, Rwanda, Cameroon and Senegal; elsewhere they type their own.
+* **Four phases, chosen part by part:** Connect (4040 live, answered at the Parent Dispatch Centre; liaison desk), Respond (drone hubs, responders, hospitals, 4040 Heroes), Command (own State Dispatch Centre, video wall, 24/7 team), Extend (more drone hubs, air and marine standby).
+* **Pace:** fast (12 months), steady (24), gradual (36), or **fit my budget**: type a yearly budget and each phase starts only when the savings cover its setup and the budget can keep paying its running costs. The page shows a timeline, spend per year, total setup and monthly running cost. Sign-ups go to the Team inbox.
+* **One network.** Each state is a centre with its own dispatch board and video wall. Countries and the **Parent Dispatch Centre** are views that roll the centres up. Until a state has its own centre, its calls are answered at the parent.
+* **Video wall (`#/wall`, staff).** Administrators see the Parent Dispatch Centre wall (a tile per state, with active and critical emergencies and free units), national views per country, and every state's wall. A state's staff see their own. Each centre's wall is 2×2, 3×3 or 4×4, with screens chosen from: live map, incident queue, today at a glance, units, hospitals, drone feeds, caller video and the parent link. **Full screen** for the wall's controller PC. In live mode other boards refresh every 15 seconds.
+* **Launch kit (`#/countries`).** Administrators add a state or province centre (not just a country), and track it in two new tabs: **Deployment** (current phase, pace, budget, date signed, status of each part) and **Video wall** (layout and screens).
+* **Prices:** placeholders in US dollars in `R4_DEPLOY` (`build/deploy.js`), editable for every part in the Admin Portal price editor.
 
 ## Training mode and live mode
 

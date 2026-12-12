@@ -36,6 +36,7 @@ const R4_SERVE=[
 const R4_LINES=[
   ["Family and personal plans","Individuals and households","Monthly or yearly subscription","#FF715B"],
   ["Cover my parents","Families living abroad","Monthly subscription in pounds, dollars, euros or Canadian dollars","#FF715B"],
+  ["Protected Venue","Churches, event centres, hotels, malls, estates and stadiums; sponsors of communities and IDP camps","Monthly or yearly subscription per venue or site, plus one-off event cover","#BCED09"],
   ["Business plans","Employers, estates, fleets and events","Per enrolled staff member, yearly or quarterly","#FFF44F"],
   ["Government contracts","Ministries, agencies and local governments","Yearly retainer per LGA or state, or a fee per incident","#BCED09"],
   ["4040 in your app","Banks, ride-hailing, insurers and trackers","Per covered user, per alert, or a yearly contract","#BCED09"],
@@ -49,7 +50,7 @@ const R4_LINES=[
 function R4RevenueLines(){
   return r4h("section",{className:"border-b border-[#2A2A2A]"},r4h("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-14"},
     e.jsx(jd,{color:mt.yellow,children:"How Rescue4040 is paid for"}),
-    r4h("h2",{className:"text-3xl sm:text-5xl tracking-tight mt-3 mb-3"},"Eleven ways money comes in."),
+    r4h("h2",{className:"text-3xl sm:text-5xl tracking-tight mt-3 mb-3"},"Twelve ways money comes in."),
     r4h("p",{className:"text-[#B8B8B8] max-w-2xl mb-8"},"Most of the money comes from people and organisations paying for a service they value. A fixed share of every plan and contract goes to the Relief Fund, held in escrow, so people who cannot pay are rescued at no cost to them."),
     r4h("div",{className:"r4-lines"},
       r4h("div",{className:"r4-line r4-line-head"},r4h("span",null,"Revenue line"),r4h("span",null,"Who pays"),r4h("span",null,"How it is paid")),
@@ -98,6 +99,7 @@ function R4PackCard(){
    build.py lists the photos it finds in window.R4_PHOTOS, so the site never
    asks for a photo that is not there. See images/README.md for every slot. */
 function R4Photo({name,k,className:c,style:st,label:lb}){
-  const L=window.R4_PHOTOS||{},f=L[name];
-  if(!f)return e.jsx(R4Pic,{k,className:c,style:st,label:lb});
-  return r4h("img",{src:"/images/"+f,alt:lb||"",loading:"lazy",className:(c||"")+" r4-photo",style:st})}
+  const L=window.R4_PHOTOS||{},f=L[name],[bad,setBad]=w.useState(!1);
+  if(!f||bad)return e.jsx(R4Pic,{k,className:c,style:st,label:lb});
+  const fx=(window.R4_PHOTO_FX||{})[name];
+  return r4h("img",{src:/^https?:/.test(f)?f:"/images/"+f,alt:lb||"",loading:"lazy",className:(c||"")+" r4-photo",style:fx?{...(st||{}),filter:fx,transform:"scale(1.05)"}:st,onError:()=>setBad(!0)})}

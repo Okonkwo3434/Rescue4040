@@ -1,0 +1,126 @@
+{
+  "_about": "Photos of people from Unsplash (Unsplash License, https://unsplash.com/license) and Pexels (Pexels License, https://www.pexels.com/license/), both free for commercial use. The site loads them from images.unsplash.com and images.pexels.com. \"blur\" softens a photo by that many pixels. A file of the same slot name in this folder always wins, so replace any of these with your own photos (with consent) when you have them. Remove a line to go back to the illustration. The Dispatch Centre banner is a public-domain US government photo from DVIDS.",
+  "photos": {
+    "1688989667207-4dce9c98ed2f": {
+      "credit": "Divaris Shirichena",
+      "page": "https://unsplash.com/photos/Onv_ynV3DsI",
+      "shows": "A man laughing on a phone call",
+      "slots": [
+        "door-stranger"
+      ]
+    },
+    "1542352526-48ef0a72c2f7": {
+      "credit": "Muhammad-Taha Ibrahim",
+      "page": "https://unsplash.com/photos/HfC8mUqulJ8",
+      "shows": "Three girls looking at a smartphone, Abuja",
+      "slots": [
+        "door-location",
+        "slide-outabout"
+      ]
+    },
+    "1758873272000-d3763373f863": {
+      "credit": "Vitaly Gariev",
+      "page": "https://unsplash.com/photos/rrE2NMMxJX0",
+      "shows": "A man on the phone in an office, team behind him",
+      "slots": [
+        "net-telco4040",
+        "serve-business",
+        "banner-cover-business"
+      ]
+    },
+    "1666886573531-48d2e3c2b684": {
+      "credit": "Nappy",
+      "page": "https://unsplash.com/photos/J5UTvRgse7Q",
+      "shows": "A doctor showing a patient something on a tablet",
+      "slots": [
+        "net-hospitals",
+        "banner-hospitals"
+      ]
+    },
+    "1673280402260-82b9363b6f5b": {
+      "credit": "Joshua Onadipe",
+      "page": "https://unsplash.com/photos/7AV70xrMLg4",
+      "shows": "A community outreach in Lagos",
+      "slots": [
+        "net-relief",
+        "banner-relief",
+        "serve-vulnerable",
+        "banner-cover-vulnerable"
+      ]
+    },
+    "1700687530666-152597c91271": {
+      "credit": "Ben Iwara",
+      "page": "https://unsplash.com/photos/3F2XecWC65c",
+      "shows": "A man speaking to a group, Lagos",
+      "slots": [
+        "banner-heroes"
+      ]
+    },
+    "1634936016780-65f6a77ebdd4": {
+      "credit": "Desola Lanre-Ologun",
+      "page": "https://unsplash.com/photos/ZQO-AA7ceKE",
+      "shows": "A group of people in front of a building, Lagos",
+      "slots": [
+        "banner-cover",
+        "slide-venues"
+      ]
+    },
+    "1647616927583-1d44a79a38a5": {
+      "credit": "Trust Katsande",
+      "page": "https://unsplash.com/photos/CSkyEOU8yw4",
+      "shows": "A family: father, mother and child",
+      "slots": [
+        "serve-individuals",
+        "banner-my-circle",
+        "banner-cover-individuals"
+      ]
+    },
+    "1542328010-e207a2e69631": {
+      "credit": "Muhammad-Taha Ibrahim",
+      "page": "https://unsplash.com/photos/2LQMr6gEhz8",
+      "shows": "An older woman, Abuja (black and white)",
+      "slots": [
+        "banner-parents",
+        "slide-parents"
+      ]
+    },
+    "1686947079063-f1e7a7dfc6a9": {
+      "credit": "Delano Ramdas",
+      "page": "https://unsplash.com/photos/bmqM0Iiv5Jc",
+      "shows": "A crowd walking around a stadium, Cape Town",
+      "slots": [
+        "banner-venue",
+        "slide-events"
+      ]
+    },
+    "1747889268735-31192c2a6df4": {
+      "credit": "Wietse Jongsma",
+      "page": "https://unsplash.com/photos/DJa0dqgMluM",
+      "shows": "People working in a village, Senegal",
+      "slots": [
+        "slide-communities"
+      ]
+    },
+    "1572816225927-d08fb138f2b2": {
+      "credit": "Muhammad-Taha Ibrahim",
+      "page": "https://unsplash.com/photos/K32RRhbupME",
+      "shows": "A busy street with people, Lagos",
+      "slots": [
+        "banner-deploy",
+        "banner-countries",
+        "serve-government",
+        "banner-cover-government"
+      ]
+    },
+    "dvids-5715956": {
+      "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1909/5715956/2000w_q95.jpg",
+      "credit": "Photo by Sharon Pieczenik, Federal Emergency Management Agency, via DVIDS (public domain; no endorsement implied)",
+      "page": "https://www.dvidshub.net/image/5715956/national-response-coordination-center",
+      "shows": "A large, bright emergency operations centre: long rows of operator consoles facing large video-wall screens (shown slightly blurred so the centre can't be identified)",
+      "blur": 2,
+      "slots": [
+        "banner-dispatch"
+      ]
+    }
+  }
+}

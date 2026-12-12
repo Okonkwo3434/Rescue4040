@@ -13,7 +13,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
+features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js", "venue.js", "prices.js", "deploy.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
 vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
 import json
 cfg_path = HERE / "config.json"
@@ -207,6 +207,19 @@ EDITS = [
     # Get covered: a door for families abroad
     ('e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-10 flex flex-wrap items-center justify-between gap-4",children:[e.jsx("p",{className:"text-[#B8B8B8] m-0",children:"Run an ambulance',
      'e.jsx(R4ParentsDoor,{}),e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-10 flex flex-wrap items-center justify-between gap-4",children:[e.jsx("p",{className:"text-[#B8B8B8] m-0",children:"Run an ambulance', 1),
+    # ---------- December 2026 · Protected Venue (build/venue.js) ----------
+    ('"parents","trust","partners","inbox"],Np=', '"parents","trust","partners","inbox","venue"],Np=', 1),
+    ('case"parents":return e.jsx(R4Parents,{});', 'case"parents":return e.jsx(R4Parents,{});case"venue":return e.jsx(R4Venue,{});', 1),
+    ('const R4MAP={"parents":"cover",', 'const R4MAP={"venue":"cover","parents":"cover",', 1),
+    # ---------- December 2026 · Admin Portal price editor (build/prices.js) ----------
+    ('"inbox","venue"],Np=', '"inbox","venue","prices"],Np=', 1),
+    ('case"venue":return e.jsx(R4Venue,{});', 'case"venue":return e.jsx(R4Venue,{});case"prices":return e.jsx(R4Prices,{});', 1),
+    # ---------- December 2026 · State deployment and video walls (build/deploy.js) ----------
+    ('"venue","prices"],Np=', '"venue","prices","deploy","wall"],Np=', 1),
+    ('case"prices":return e.jsx(R4Prices,{});', 'case"prices":return e.jsx(R4Prices,{});case"deploy":return e.jsx(R4Deploy,{});case"wall":return e.jsx(R4Wall,{});', 1),
+    ('const R4MAP={"venue":"cover",', 'const R4MAP={"deploy":"government","venue":"cover",', 1),
+    # ---------- December 2026 · banner photo for the Dispatch Centre ----------
+    ('const R4MAP={"deploy":"government",', 'const R4MAP={"dispatch":"about","deploy":"government",', 1),
 ]
 
 sys.path.insert(0, str(HERE))
@@ -229,6 +242,17 @@ out = out[:a] + NEW_D1 + out[b + len(",u1=["):]
 # real photos: every file in /images becomes available to its slot
 IMG = ROOT / "images"
 photos = {f.stem: f.name for f in sorted(IMG.glob("*")) if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")} if IMG.exists() else {}
+# photos of people from Unsplash (images/people.json); a local file for the same slot always wins
+people = json.loads((IMG / "people.json").read_text(encoding="utf-8")) if (IMG / "people.json").exists() else {}
+photo_fx = {}
+for pid, meta in people.get("photos", {}).items():
+    for slot in meta.get("slots", []):
+        w = 2000 if slot.startswith("banner-") else 1000
+        if slot in photos:
+            continue
+        photos[slot] = meta.get("url") or f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=70"
+        if meta.get("blur"):
+            photo_fx[slot] = f"blur({float(meta['blur'])}px)"
 
 # the site's domain is rescue4040.com (the compiled app still says rescue4040.io in a few places)
 n_io = out.count("rescue4040.io")
@@ -242,7 +266,7 @@ out = out.replace(anchor, features + "\n" + anchor)
 
 # Supabase library and site settings, loaded before the app
 head_scripts = (
-    "<script>window.R4_PHOTOS=" + json.dumps(photos) + ";</script>\n"
+    "<script>window.R4_PHOTOS=" + json.dumps(photos) + ";window.R4_PHOTO_FX=" + json.dumps(photo_fx) + ";</script>\n"
     "<script>window.R4_CONFIG=" + json.dumps({k: cfg.get(k, "") for k in ("supabaseUrl", "supabaseAnonKey", "centre")} | ({"ice": cfg["ice"]} if cfg.get("ice") else {})) + ";</script>\n"
     "<script>" + vendor + "</script>\n"
 )
@@ -257,4 +281,4 @@ if out.count("</head>") != 1:
 out = out.replace("</head>", f'<style id="r4-dec26">\n{css}\n</style></head>')
 
 (ROOT / "index.html").write_text(out, encoding="utf-8")
-print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {n_io} domain references updated · {len(photos)} photos")
+print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {n_io} domain references updated · {len(photos)} photo slots filled")
