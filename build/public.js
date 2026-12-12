@@ -101,4 +101,5 @@ function R4PackCard(){
 function R4Photo({name,k,className:c,style:st,label:lb}){
   const L=window.R4_PHOTOS||{},f=L[name],[bad,setBad]=w.useState(!1);
   if(!f||bad)return e.jsx(R4Pic,{k,className:c,style:st,label:lb});
-  return r4h("img",{src:/^https?:/.test(f)?f:"/images/"+f,alt:lb||"",loading:"lazy",className:(c||"")+" r4-photo",style:st,onError:()=>setBad(!0)})}
+  const fx=(window.R4_PHOTO_FX||{})[name];
+  return r4h("img",{src:/^https?:/.test(f)?f:"/images/"+f,alt:lb||"",loading:"lazy",className:(c||"")+" r4-photo",style:fx?{...(st||{}),filter:fx,transform:"scale(1.05)"}:st,onError:()=>setBad(!0)})}

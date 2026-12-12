@@ -218,6 +218,8 @@ EDITS = [
     ('"venue","prices"],Np=', '"venue","prices","deploy","wall"],Np=', 1),
     ('case"prices":return e.jsx(R4Prices,{});', 'case"prices":return e.jsx(R4Prices,{});case"deploy":return e.jsx(R4Deploy,{});case"wall":return e.jsx(R4Wall,{});', 1),
     ('const R4MAP={"venue":"cover",', 'const R4MAP={"deploy":"government","venue":"cover",', 1),
+    # ---------- December 2026 · banner photo for the Dispatch Centre ----------
+    ('const R4MAP={"deploy":"government",', 'const R4MAP={"dispatch":"about","deploy":"government",', 1),
 ]
 
 sys.path.insert(0, str(HERE))
@@ -242,10 +244,15 @@ IMG = ROOT / "images"
 photos = {f.stem: f.name for f in sorted(IMG.glob("*")) if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")} if IMG.exists() else {}
 # photos of people from Unsplash (images/people.json); a local file for the same slot always wins
 people = json.loads((IMG / "people.json").read_text(encoding="utf-8")) if (IMG / "people.json").exists() else {}
+photo_fx = {}
 for pid, meta in people.get("photos", {}).items():
     for slot in meta.get("slots", []):
         w = 2000 if slot.startswith("banner-") else 1000
-        photos.setdefault(slot, f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=70")
+        if slot in photos:
+            continue
+        photos[slot] = meta.get("url") or f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=70"
+        if meta.get("blur"):
+            photo_fx[slot] = f"blur({float(meta['blur'])}px)"
 
 # the site's domain is rescue4040.com (the compiled app still says rescue4040.io in a few places)
 n_io = out.count("rescue4040.io")
@@ -259,7 +266,7 @@ out = out.replace(anchor, features + "\n" + anchor)
 
 # Supabase library and site settings, loaded before the app
 head_scripts = (
-    "<script>window.R4_PHOTOS=" + json.dumps(photos) + ";</script>\n"
+    "<script>window.R4_PHOTOS=" + json.dumps(photos) + ";window.R4_PHOTO_FX=" + json.dumps(photo_fx) + ";</script>\n"
     "<script>window.R4_CONFIG=" + json.dumps({k: cfg.get(k, "") for k in ("supabaseUrl", "supabaseAnonKey", "centre")} | ({"ice": cfg["ice"]} if cfg.get("ice") else {})) + ";</script>\n"
     "<script>" + vendor + "</script>\n"
 )

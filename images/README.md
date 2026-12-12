@@ -19,7 +19,9 @@
 | `slide-communities` | People working in a village, Senegal | [Wietse Jongsma](https://unsplash.com/photos/DJa0dqgMluM) |
 | `banner-deploy`, `banner-countries`, `serve-government`, `banner-cover-government` | A busy street with people, Lagos | [Muhammad-Taha Ibrahim](https://unsplash.com/photos/K32RRhbupME) |
 
-New slots added with these: `banner-venue`, `banner-deploy`, and the Protected Venue carousel slides `slide-venues`, `slide-events`, `slide-communities`, `slide-parents`, `slide-outabout`.
+| `banner-dispatch` | A control room: operators at consoles facing a video wall of live feeds, shown slightly blurred (`"blur": 2` in people.json) so the centre can't be identified | [AMORIE SAM on Pexels](https://www.pexels.com/photo/security-control-room-with-diverse-team-monitoring-30481728/) (Pexels License, free) |
+
+New slots added with these: `banner-dispatch` (the Dispatch Centre now has a banner), `banner-venue`, `banner-deploy`, and the Protected Venue carousel slides `slide-venues`, `slide-events`, `slide-communities`, `slide-parents`, `slide-outabout`.
 
 
 Every picture on the site is an illustration until you add a real photo for its slot.
