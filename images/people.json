@@ -1,5 +1,5 @@
 {
-  "_about": "Photos of people from Unsplash (Unsplash License, https://unsplash.com/license) and Pexels (Pexels License, https://www.pexels.com/license/), both free for commercial use. The site loads them from images.unsplash.com and images.pexels.com. \"blur\" softens a photo by that many pixels. A file of the same slot name in this folder always wins, so replace any of these with your own photos (with consent) when you have them. Remove a line to go back to the illustration.",
+  "_about": "Photos of people from Unsplash (Unsplash License, https://unsplash.com/license) and Pexels (Pexels License, https://www.pexels.com/license/), both free for commercial use. The site loads them from images.unsplash.com and images.pexels.com. \"blur\" softens a photo by that many pixels. A file of the same slot name in this folder always wins, so replace any of these with your own photos (with consent) when you have them. Remove a line to go back to the illustration. The Dispatch Centre banner is a public-domain US government photo from DVIDS.",
   "photos": {
     "1688989667207-4dce9c98ed2f": {
       "credit": "Divaris Shirichena",
@@ -112,11 +112,11 @@
         "banner-cover-government"
       ]
     },
-    "pexels-30481728": {
-      "url": "https://images.pexels.com/photos/30481728/pexels-photo-30481728.jpeg?auto=compress&cs=tinysrgb&w=2000",
-      "credit": "AMORIE SAM (Pexels, free to use under the Pexels License)",
-      "page": "https://www.pexels.com/photo/security-control-room-with-diverse-team-monitoring-30481728/",
-      "shows": "A control room: operators at consoles facing a video wall of live feeds (shown slightly blurred so the centre can't be identified)",
+    "dvids-5715956": {
+      "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1909/5715956/2000w_q95.jpg",
+      "credit": "Photo by Sharon Pieczenik, Federal Emergency Management Agency, via DVIDS (public domain; no endorsement implied)",
+      "page": "https://www.dvidshub.net/image/5715956/national-response-coordination-center",
+      "shows": "A large, bright emergency operations centre: long rows of operator consoles facing large video-wall screens (shown slightly blurred so the centre can't be identified)",
       "blur": 2,
       "slots": [
         "banner-dispatch"
