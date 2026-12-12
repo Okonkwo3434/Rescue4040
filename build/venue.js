@@ -6,16 +6,19 @@
    The page opens with a carousel: Protected venues, Protected events,
    Cover my parents and Out and About.
 
-   PRICES · placeholder USD prices, all in R4_VPRICE below. Change them
-   there (or, once the Admin Portal has a price editor, from there) and
-   rebuild. Cover my parents keeps its own prices in partners.js.
+   PRICES · the defaults are in R4_VPRICE below. Administrators change
+   them in the Admin Portal's price editor (#/prices, build/prices.js),
+   which saves them to Supabase (table site_prices); every visitor then
+   sees the new prices without a rebuild. In training mode the editor
+   saves to this browser only.
    ===================================================================== */
 const R4_VPRICE={
   venues:{community:49,standard:149,premier:399},      /* per month; yearly = 10 months */
   extraDay:{community:25,standard:60,premier:150},     /* one extra covered event day */
   events:{essential:750,standard:2000,major:5000},     /* per event day, one-off events */
   eventDiscount:20,                                    /* % off events for subscribing venues */
-  outAbout:3};                                         /* per member per month */
+  outAbout:3,                                          /* per member per month */
+  sponsored:{small:99,medium:249,large:499}};          /* per community or camp per month, paid by a sponsor */
 const r4usd=n=>"$"+Number(n).toLocaleString("en-US");
 
 const R4_VPLANS=[
@@ -28,7 +31,13 @@ const R4_VEVENTS=[
   ["standard","Standard","5,000 to 30,000 people","Essential, plus pop-up safety cameras on the agreed blind spots"],
   ["major","Major","Over 30,000 people or several days","Standard, plus extra responder teams, a second drone and an on-site command post"]];
 
-const R4_VTYPES=["Church or mosque","Event centre","Hotel","Mall or market","Estate","School or campus","Stadium or sports ground","Other"];
+const R4_VTYPES=["Church or mosque","Event centre","Hotel","Mall or market","Estate","School or campus","Stadium or sports ground","Community or neighbourhood","IDP camp","Other"];
+
+const R4_VSPONSORED=[
+  ["small","Small community or camp","Up to 2,000 residents"],
+  ["medium","Medium community or camp","2,000 to 10,000 residents"],
+  ["large","Large community or camp","Over 10,000 residents"]];
+const R4_SPONSORS=["Government agency or SEMA","NGO","Humanitarian agency","Company (CSR)","Church, mosque or faith group","Diaspora association","Other"];
 
 /* ---------- the carousel ---------- */
 function R4Carousel({slides,label}){
@@ -64,7 +73,7 @@ function R4Carousel({slides,label}){
 
 /* ---------- venue sign-up ---------- */
 function R4VenueSignup({plan,bill,onClose}){
-  const[k,name,,crowd,days]=plan,month=R4_VPRICE.venues[k],price=bill==="year"?r4usd(month*10)+" a year":r4usd(month)+" a month";
+  const VP=r4usePrices().venue,[k,name,,crowd,days]=plan,month=VP.venues[k],price=bill==="year"?r4usd(month*10)+" a year":r4usd(month)+" a month";
   const[v,sv]=w.useState({billing:bill==="year"?"Yearly (two months free)":"Monthly"}),[ok,sok]=w.useState(null),[busy,sb]=w.useState(!1);
   const set=(n,x)=>sv(o=>({...o,[n]:x}));
   const inp=(n,l,t,req,wide)=>r4h("label",{key:n,className:"r4-label"+(wide?" r4-wide":"")},l,
@@ -106,8 +115,10 @@ function R4Venue(){
   const[bill,setBill]=w.useState("month"),[open,setOpen]=w.useState(null);
   const plansRef=w.useRef(null),eventsRef=w.useRef(null);
   const to=r=>()=>{r.current&&r.current.scrollIntoView({behavior:"smooth",block:"start"})};
-  const pFrom=(()=>{try{return Math.min(...R4_PPLANS.map(p=>p[3].USD))}catch{return 29}})();
-  const V=R4_VPRICE;
+  const PP=r4usePrices().parents;
+  const pFrom=(()=>{try{return Math.min(...R4_PPLANS.map(p=>(PP[p[0]]||p[3]).USD))}catch{return 29}})();
+  const V=r4usePrices().venue;
+  const sponRef=w.useRef(null);
   const slides=[
     {key:"venues",color:R4C.lemon,art:"cover",chip:"Protected venues · Monthly",title:"Every Sunday, every wedding, every match.",
      body:"Churches, event centres, hotels, malls, estates and stadiums fill up every week. Subscribe once and your venue is always on our map, with help that knows the way in.",
@@ -117,6 +128,10 @@ function R4Venue(){
      body:"A cup final, a crusade, a concert or a festival. We walk the venue with you, map the blind spots, put a drone overhead and keep responders on standby from gates open to the last car out.",
      points:["Pre-event safety walk and blind-spot map","Drone overhead for the whole event","Responders on standby on site","After-event report on what happened and how fast help came"],
      price:"From "+r4usd(V.events.essential),per:"per event day",cta:"Book event cover",onClick:to(eventsRef)},
+    {key:"communities",color:R4C.white,art:"relief",chip:"Communities and IDP camps · Sponsored",title:"A whole community, covered as one.",
+     body:"A village, a neighbourhood or a camp for displaced families. A sponsor pays a monthly fee, so the people who live there pay nothing. We map the site, train residents as 4040 Heroes and answer every call.",
+     points:["Paths, clinics, water points and gathering spots mapped into dispatch","Residents trained as 4040 Heroes, first at the scene","Silent SOS (*4040#) from any phone, with no data or app","A monthly safety summary for the sponsor"],
+     price:"From "+r4usd(V.sponsored.small),per:"a month, paid by a sponsor",cta:"Sponsor a community",onClick:to(sponRef)},
     {key:"parents",color:R4C.orange,art:"hospitals",chip:"Cover my parents · Families abroad",title:"Far from home. Never far from help.",
      body:"You live in London, Houston or Toronto. Your parents live in Lagos, Enugu or Benin. Cover them from abroad, in your own currency. We check on them, answer the moment they need help, and tell you first.",
      points:["Daily or weekly check-in calls in their language","A fall-alert pendant: one press reaches 4040","A Hero or responder at the door if a call goes unanswered","Pay in dollars, pounds, euros or Canadian dollars"],
@@ -126,7 +141,7 @@ function R4Venue(){
      points:["Dispatch knows who you are the moment you call","Your medical profile reaches responders straight away","My Circle tells your family which hospital you are in","On top of your Individual, Family or Elite plan"],
      price:r4usd(V.outAbout),per:"a month, per member",cta:"See member plans",href:jt("cover-individuals")}];
   return r4h("div",null,
-    e.jsx(Zn,{eyebrow:"Protected Venue · Places where crowds gather",title:"Where people gather,",accent:"help already knows the way.",color:R4C.lemon,children:"Cover for the places your people fill every week, for the big days that come once a year, and for the people you love wherever they are. Choose what fits, sign up here, and pay monthly through Linili."}),
+    e.jsx(Zn,{eyebrow:"Protected Venue · Places where crowds gather",title:"Where people gather,",accent:"help already knows the way.",color:R4C.lemon,children:"Cover for the places your people fill every week, for the big days that come once a year, for whole communities and camps for displaced families, and for the people you love wherever they are. Choose what fits, sign up here, and pay monthly through Linili."}),
     r4sec(e.jsx(jd,{color:R4C.lemon,children:"Ways to be covered"}),r4h2("Pick the cover that fits."),
       e.jsx(R4Carousel,{slides,label:"Ways to be covered"})),
 
@@ -166,6 +181,24 @@ function R4Venue(){
       e.jsx(R4InboxForm,{kind:"subscription",subject:v=>"Protected event · "+(v.event||"enquiry")+(v.date?" · "+v.date:""),color:R4C.yellow,cta:"Request event cover",
         note:"We reply within two working days with a quote. For emergencies, call or text 4040.",
         fields:[["event","Event name","text",1],["venue","Venue and city","text",1],["date","Date","date",1],["crowd","Expected crowd","number",1],["level","Level","select:Essential|Standard|Major|Not sure",1],["name","Your name","text",1],["email","Email","email",1],["phone","Phone or WhatsApp","tel",1],["message","Anything else we should know","textarea"]]})))),
+
+    r4h("div",{ref:sponRef,style:{scrollMarginTop:80}},
+    r4sec(e.jsx(jd,{color:R4C.white,children:"Communities and IDP camps · Sponsored cover"}),r4h2("Residents pay nothing. A sponsor covers everyone."),
+      r4h("p",{className:"text-[#B8B8B8] max-w-3xl",style:{marginTop:-16,marginBottom:28}},"For villages, neighbourhoods and camps for internally displaced people, where crowds live together every day and few can pay. A government agency, an NGO, a humanitarian agency, a company or a faith group pays one monthly fee for the whole site. Where no sponsor is found, the Relief Fund still pays for anyone rescued."),
+      r4h("div",{className:"grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-8 items-start"},
+        r4h("div",null,
+          r4h("div",{className:"r4-lines"},
+            r4h("div",{className:"r4-line r4-line-head"},r4h("span",null,"Size"),r4h("span",null,"Residents"),r4h("span",null,"Per month")),
+            R4_VSPONSORED.map(([k,l,c])=>r4h("div",{key:k,className:"r4-line"},r4h("span",null,r4h("i",{style:{background:R4C.white}}),r4h("b",null,l)),r4h("span",null,c),r4h("span",null,r4h("b",null,r4usd(V.sponsored[k])))))),
+          r4h("div",{className:"grid sm:grid-cols-2 gap-4",style:{marginTop:20}},
+            r4card("The site, mapped","Entrances, paths, clinics, water points, schools and gathering spots go into the Dispatch Centre, so responders find people fast, even where there are no street names."),
+            r4card("Heroes who live there","We train residents as 4040 Heroes: first aid, fire safety and how to guide responders in. They are first at the scene, day and night."),
+            r4card("Help with no data","Anyone can reach us by calling or texting 4040, or with Silent SOS (*4040#) from the most basic phone. No app, no data, no airtime worries."),
+            r4card("Built for camps","Fires, floods, outbreaks and births at night. We link with camp management, the SEMA and NEMA, and the sponsor gets a monthly safety summary.")),
+          r4h("p",{className:"r4-muted",style:{fontSize:12,marginTop:14}},"Placeholder prices in US dollars, confirmed in each sponsor agreement. We never share residents’ personal details with sponsors: the summary is counts and response times only.")),
+        e.jsx(R4InboxForm,{kind:"partner",subject:v=>"Sponsor cover · "+(v.site||"community or camp")+(v.organisation?" · "+v.organisation:""),color:R4C.white,cta:"Sponsor a community or camp",
+          note:"We reply within two working days. For emergencies, call or text 4040.",
+          fields:[["organisation","Organisation","text",1],["sponsor","Type of sponsor","select:"+R4_SPONSORS.join("|"),1],["site","Community or camp name","text",1],["siteType","It is a","select:Community or neighbourhood|IDP camp|Not sure",1],["where","State and LGA","text",1],["residents","Roughly how many residents?","number",1],["name","Your name","text",1],["email","Email","email",1],["phone","Phone or WhatsApp","tel"],["message","Anything else we should know","textarea"]]})))),
 
     r4sec(e.jsx(jd,{color:R4C.lemon,children:"Safety, not surveillance"}),r4h2("We watch for people who need help. Not for who they are."),
       r4h("div",{className:"grid lg:grid-cols-3 gap-4"},

@@ -36,7 +36,7 @@ const R4_SERVE=[
 const R4_LINES=[
   ["Family and personal plans","Individuals and households","Monthly or yearly subscription","#FF715B"],
   ["Cover my parents","Families living abroad","Monthly subscription in pounds, dollars, euros or Canadian dollars","#FF715B"],
-  ["Protected Venue","Churches, event centres, hotels, malls, estates and stadiums","Monthly or yearly subscription per venue, plus one-off event cover","#BCED09"],
+  ["Protected Venue","Churches, event centres, hotels, malls, estates and stadiums; sponsors of communities and IDP camps","Monthly or yearly subscription per venue or site, plus one-off event cover","#BCED09"],
   ["Business plans","Employers, estates, fleets and events","Per enrolled staff member, yearly or quarterly","#FFF44F"],
   ["Government contracts","Ministries, agencies and local governments","Yearly retainer per LGA or state, or a fee per incident","#BCED09"],
   ["4040 in your app","Banks, ride-hailing, insurers and trackers","Per covered user, per alert, or a yearly contract","#BCED09"],

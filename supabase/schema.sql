@@ -372,3 +372,23 @@ grant execute on function public.submit_message(jsonb) to anon, authenticated;
 do $$ begin
   begin alter publication supabase_realtime add table public.team_inbox; exception when duplicate_object then null; end;
 end $$;
+
+-- =====================================================================
+-- Website prices (added 12 Dec 2026; same as migrations-2026-12-12-site-prices.sql)
+-- =====================================================================
+-- Safe to run more than once.
+create table if not exists public.site_prices (
+  id              text primary key default 'global' check (id = 'global'),
+  prices          jsonb not null default '{}'::jsonb,
+  updated_at      timestamptz not null default now(),
+  updated_by      uuid,
+  updated_by_name text
+);
+alter table public.site_prices enable row level security;
+drop policy if exists prices_read  on public.site_prices;
+drop policy if exists prices_admin on public.site_prices;
+create policy prices_read  on public.site_prices for select using (true);
+create policy prices_admin on public.site_prices for all using (public.is_admin()) with check (public.is_admin());
+revoke all on public.site_prices from anon;
+grant select on public.site_prices to anon;
+grant select, insert, update on public.site_prices to authenticated;

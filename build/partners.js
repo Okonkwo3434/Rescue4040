@@ -133,7 +133,7 @@ function R4ParentPortal({plan,cur,bill,onClose}){
 
 function R4Parents(){
   const[cur,setCur]=w.useState("GBP"),[bill,setBill]=w.useState("month"),[open,setOpen]=w.useState(null),[sc,setSc]=w.useState("noanswer"),[city,setCity]=w.useState(0);
-  const S=R4_PSCEN[sc],[cn,tz]=R4_CITIES[city],mine=r4subs().filter(x=>x.seg==="parents");
+  const S=R4_PSCEN[sc],[cn,tz]=R4_CITIES[city],mine=r4subs().filter(x=>x.seg==="parents"),PP=r4usePrices().parents,PLANS=R4_PPLANS.map(p=>[p[0],p[1],p[2],PP[p[0]]||p[3],p[4]]);
   const amount=p=>bill==="year"?p[3][cur]*10:p[3][cur];
   return r4h("div",null,
     e.jsx(Zn,{eyebrow:"Cover my parents · For families abroad",title:"Far from home.",accent:"Never far from help.",color:R4C.orange,children:"You live in London, Houston or Toronto. Your parents live in Lagos, Enugu or Benin. Cover them from abroad, in your own currency. We check on them, we answer the moment they need help, and you are the first to know, whatever the time where you are."}),
@@ -143,7 +143,7 @@ function R4Parents(){
         r4h("div",{className:"r4-pbar-ctrl"},
           r4h("div",{className:"r4-seg",role:"group","aria-label":"Currency"},Object.keys(R4_PCUR).map(c=>r4h("button",{key:c,type:"button",className:c===cur?"on":"",onClick:()=>setCur(c)},c))),
           r4h("div",{className:"r4-seg",role:"group","aria-label":"Billing"},[["month","Monthly"],["year","Yearly"]].map(([k,l])=>r4h("button",{key:k,type:"button",className:k===bill?"on":"",onClick:()=>setBill(k)},l))))),
-      r4h("div",{className:"r4-plans",style:{"--n":3,marginTop:28}},R4_PPLANS.map((p,i)=>r4h("div",{key:p[0],className:"r4-plan"+(i===1?" r4-plan-hot":""),style:{borderColor:i===1?R4C.orange:"#2A2A2A"}},
+      r4h("div",{className:"r4-plans",style:{"--n":3,marginTop:28}},PLANS.map((p,i)=>r4h("div",{key:p[0],className:"r4-plan"+(i===1?" r4-plan-hot":""),style:{borderColor:i===1?R4C.orange:"#2A2A2A"}},
         i===1?r4h("span",{className:"r4-pop",style:{background:R4C.orange}},"Most chosen"):null,
         r4h("h3",{className:"text-2xl mb-1"},p[1]),r4h("p",{className:"r4-muted mb-4"},p[2]),
         r4h("div",{className:"r4-price"},r4h("b",{style:{color:R4C.orange}},r4pfmt(cur,amount(p))),r4h("span",null,bill==="year"?"/year":"/month")),

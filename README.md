@@ -20,6 +20,7 @@ Live site (once connected): **https://rescue4040.com**
 | `build/partners.js` | Cover my parents, Trust & compliance, the Partner centre and walk-through, and the Team inbox. |
 | `build/public.js` | The public-site restructure: home doors, the Who we serve page with every revenue line, the technical pack links, and photo slots. |
 | `build/venue.js` | Protected Venue (`#/venue`): the carousel (Protected venues, Protected events, Cover my parents, Out and About), venue plans and sign-up, one-off event cover. All placeholder USD prices are in `R4_VPRICE` at the top. |
+| `build/prices.js` | The Admin Portal price editor (`#/prices`) and the price store every page reads. |
 | `build/public_edits.py` | The text edits for the public-site restructure (menus, home page, caller-voice copy, removed claims). |
 | `build/pack.py` | Builds the technical pack: `rescue4040-technical-pack.html` and `.pdf` at the top of the repo. |
 | `images/` | Real photos for the site. See `images/README.md` for every slot and its file name. |
@@ -109,11 +110,18 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 ### 7. Protected Venue (`#/venue`)
 
 * **In the menu bar**, in place of Cover my parents (which stays in the footer, on Who we serve and in the carousel).
-* **A carousel** at the top with four ways to be covered: Protected venues (monthly), Protected events (one-off), Cover my parents and Out and About (a member add-on).
-* **Venue plans:** Community $49, Standard $149 and Premier $399 a month, yearly at ten months. Covered event days: 2, 6 and 12 a month. Sign-ups go to the Team inbox; no payment until after the mapping visit.
-* **Protected events:** Essential $750, Standard $2,000, Major from $5,000 per event day, with 20% off for subscribing venues. Requests go to the Team inbox.
-* **Out and About:** $3 a member a month.
-* All prices are placeholders in `R4_VPRICE` at the top of `build/venue.js`. There is no price editor in the Admin Portal yet: change them there and rebuild.
+* **A carousel** at the top with five ways to be covered: Protected venues (monthly), Protected events (one-off), Communities and IDP camps (sponsored), Cover my parents and Out and About (a member add-on).
+* **Venue plans:** Community, Standard and Premier, monthly or yearly (ten months). Venue types include communities and IDP camps. Sign-ups go to the Team inbox; no payment until after the mapping visit.
+* **Protected events:** three levels per event day, with a discount for subscribing venues. Requests go to the Team inbox.
+* **Communities and IDP camps:** sponsored cover by site size, paid by a government agency, NGO, humanitarian agency, company or faith group, so residents pay nothing. Sponsor enquiries go to the Team inbox.
+* **Out and About:** a monthly add-on for members.
+
+### 8. Price editor in the Admin Portal (`#/prices`)
+
+* Administrators open it from **Staff sign-in → Price editor**. It sets every Protected Venue price and every Cover my parents price in USD, GBP, EUR and CAD.
+* **Live mode:** prices save to Supabase (table `site_prices`) and show for every visitor at once, with no rebuild. Anyone can read them; only an administrator can change them. Run `supabase/migrations-2026-12-12-site-prices.sql` once in Supabase (it is also in `schema.sql`).
+* **Training mode:** prices save to the browser only.
+* Defaults live in `R4_VPRICE` (`build/venue.js`) and `R4_PPLANS` (`build/partners.js`). Reset to defaults is one button.
 
 ## Training mode and live mode
 
