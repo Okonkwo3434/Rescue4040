@@ -13,7 +13,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
+features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js", "venue.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
 vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
 import json
 cfg_path = HERE / "config.json"
@@ -207,6 +207,10 @@ EDITS = [
     # Get covered: a door for families abroad
     ('e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-10 flex flex-wrap items-center justify-between gap-4",children:[e.jsx("p",{className:"text-[#B8B8B8] m-0",children:"Run an ambulance',
      'e.jsx(R4ParentsDoor,{}),e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-10 flex flex-wrap items-center justify-between gap-4",children:[e.jsx("p",{className:"text-[#B8B8B8] m-0",children:"Run an ambulance', 1),
+    # ---------- December 2026 · Protected Venue (build/venue.js) ----------
+    ('"parents","trust","partners","inbox"],Np=', '"parents","trust","partners","inbox","venue"],Np=', 1),
+    ('case"parents":return e.jsx(R4Parents,{});', 'case"parents":return e.jsx(R4Parents,{});case"venue":return e.jsx(R4Venue,{});', 1),
+    ('const R4MAP={"parents":"cover",', 'const R4MAP={"venue":"cover","parents":"cover",', 1),
 ]
 
 sys.path.insert(0, str(HERE))

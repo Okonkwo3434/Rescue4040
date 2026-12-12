@@ -19,6 +19,7 @@ Live site (once connected): **https://rescue4040.com**
 | `build/silent.js` | The Silent SOS page and its on-screen phone. |
 | `build/partners.js` | Cover my parents, Trust & compliance, the Partner centre and walk-through, and the Team inbox. |
 | `build/public.js` | The public-site restructure: home doors, the Who we serve page with every revenue line, the technical pack links, and photo slots. |
+| `build/venue.js` | Protected Venue (`#/venue`): the carousel (Protected venues, Protected events, Cover my parents, Out and About), venue plans and sign-up, one-off event cover. All placeholder USD prices are in `R4_VPRICE` at the top. |
 | `build/public_edits.py` | The text edits for the public-site restructure (menus, home page, caller-voice copy, removed claims). |
 | `build/pack.py` | Builds the technical pack: `rescue4040-technical-pack.html` and `.pdf` at the top of the repo. |
 | `images/` | Real photos for the site. See `images/README.md` for every slot and its file name. |
@@ -42,7 +43,7 @@ Rescue4040 is a React app. The compiled app lives in `build/original.html`; the 
 ## Public site, December 2026
 
 * **The person in danger comes first.** The home page opens with "Call or text 4040", a Call button, Silent SOS and Get help online, then three quick doors: calling for someone else, can't speak safely, and sharing your exact spot.
-* **Who we serve (`#/cover`)** sets out each group (families, businesses, government, people who cannot pay, families abroad), what they get, how each one pays, and all eleven revenue lines.
+* **Who we serve (`#/cover`)** sets out each group (families, businesses, government, people who cannot pay, families abroad), what they get, how each one pays, and all twelve revenue lines.
 * **Staff tools are off the public menus.** Dispatch Centre, Responder app, Hospital portal, Relief desk, Team inbox and the country launch kit are reached from **Staff sign-in** (footer). Partners still see them through the walk-through in the Partner centre.
 * **Copy speaks to the caller.** Home cards, How 4040 works and the drone page describe what the person experiences. Unproven figures (2–4 minute arrival, 99.2% success, 25–30% savings, 3-day processing) are removed or marked as design targets.
 * **Technical pack.** The six-phase blueprint is a downloadable pack for partners and investors (`/rescue4040-technical-pack.pdf`, also as a web page), linked from the Partner centre and the top of `#/blueprint`.
@@ -104,6 +105,15 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 * **Trust & compliance (`#/trust`).** Company facts, the office (Greenland Estate, Lekki, Lagos, used for now), a regulatory map (NCC, NCAA, NDPC, health, NEMA and SEMAs, CBN through Linili, other countries), data protection, safety and quality, and Relief Fund governance. Also includes a compliance-pack request form and a "Raise a concern" form, which can be sent anonymously.
 * **Partner centre (`#/partners`).** Ten partner types, how onboarding works, service standards and an enquiry form. The **partner walk-through** opens the Dispatch Centre, Responder app, Hospital portal and Relief desk with training data in the visitor's own browser, so partners can click through the live site without a staff account. A green bar marks it, and nothing reaches the live board.
 * **Team inbox (`#/inbox`, staff only).** Every form on the site, every plan sign-up and every Cover my parents request is saved through `submit_message()`. Staff read messages, reply by email and mark them done. If the database can't be reached, the visitor's email app opens to support@rescue4040.com instead. To set it up, run `supabase/migrations-2026-12-10-team-inbox.sql` once in Supabase. It is already included in `schema.sql`.
+
+### 7. Protected Venue (`#/venue`)
+
+* **In the menu bar**, in place of Cover my parents (which stays in the footer, on Who we serve and in the carousel).
+* **A carousel** at the top with four ways to be covered: Protected venues (monthly), Protected events (one-off), Cover my parents and Out and About (a member add-on).
+* **Venue plans:** Community $49, Standard $149 and Premier $399 a month, yearly at ten months. Covered event days: 2, 6 and 12 a month. Sign-ups go to the Team inbox; no payment until after the mapping visit.
+* **Protected events:** Essential $750, Standard $2,000, Major from $5,000 per event day, with 20% off for subscribing venues. Requests go to the Team inbox.
+* **Out and About:** $3 a member a month.
+* All prices are placeholders in `R4_VPRICE` at the top of `build/venue.js`. There is no price editor in the Admin Portal yet: change them there and rebuild.
 
 ## Training mode and live mode
 
