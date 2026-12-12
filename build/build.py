@@ -240,6 +240,12 @@ out = out[:a] + NEW_D1 + out[b + len(",u1=["):]
 # real photos: every file in /images becomes available to its slot
 IMG = ROOT / "images"
 photos = {f.stem: f.name for f in sorted(IMG.glob("*")) if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")} if IMG.exists() else {}
+# photos of people from Unsplash (images/people.json); a local file for the same slot always wins
+people = json.loads((IMG / "people.json").read_text(encoding="utf-8")) if (IMG / "people.json").exists() else {}
+for pid, meta in people.get("photos", {}).items():
+    for slot in meta.get("slots", []):
+        w = 2000 if slot.startswith("banner-") else 1000
+        photos.setdefault(slot, f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=70")
 
 # the site's domain is rescue4040.com (the compiled app still says rescue4040.io in a few places)
 n_io = out.count("rescue4040.io")
@@ -268,4 +274,4 @@ if out.count("</head>") != 1:
 out = out.replace("</head>", f'<style id="r4-dec26">\n{css}\n</style></head>')
 
 (ROOT / "index.html").write_text(out, encoding="utf-8")
-print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {n_io} domain references updated · {len(photos)} photos")
+print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {n_io} domain references updated · {len(photos)} photo slots filled")

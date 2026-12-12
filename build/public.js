@@ -99,6 +99,6 @@ function R4PackCard(){
    build.py lists the photos it finds in window.R4_PHOTOS, so the site never
    asks for a photo that is not there. See images/README.md for every slot. */
 function R4Photo({name,k,className:c,style:st,label:lb}){
-  const L=window.R4_PHOTOS||{},f=L[name];
-  if(!f)return e.jsx(R4Pic,{k,className:c,style:st,label:lb});
-  return r4h("img",{src:"/images/"+f,alt:lb||"",loading:"lazy",className:(c||"")+" r4-photo",style:st})}
+  const L=window.R4_PHOTOS||{},f=L[name],[bad,setBad]=w.useState(!1);
+  if(!f||bad)return e.jsx(R4Pic,{k,className:c,style:st,label:lb});
+  return r4h("img",{src:/^https?:/.test(f)?f:"/images/"+f,alt:lb||"",loading:"lazy",className:(c||"")+" r4-photo",style:st,onError:()=>setBad(!0)})}

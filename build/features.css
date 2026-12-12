@@ -227,3 +227,6 @@ img.r4-photo{object-fit:cover;width:100%;display:block}
 .r4-wall-rec{position:absolute;top:6px;left:8px;font-size:10px;font-weight:800;color:#F05D5E;letter-spacing:.08em}
 .r4-wall-list-h li{grid-template-columns:minmax(0,1fr) auto auto}
 .r4-wall-list-h li b{overflow:hidden;text-overflow:ellipsis}
+/* photos of people: keep faces in frame in wide banners and cards */
+img.r4-photo.r4-banner-art{height:100%;object-position:center 30%}
+img.r4-photo.r4-car-art{object-position:center 30%}
