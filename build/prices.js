@@ -23,7 +23,8 @@ function r4mergePrices(over){
   ["venues","extraDay","events","sponsored"].forEach(g=>{Object.keys(v[g]).forEach(k=>{const n=r4num((ov[g]||{})[k]);n!==null&&(v[g][k]=n)})});
   ["eventDiscount","outAbout"].forEach(k=>{const n=r4num(ov[k]);n!==null&&(v[k]=n)});
   const par={};R4_PPLANS.forEach(p=>{par[p[0]]={...p[3]};const op=(o.parents||{})[p[0]]||{};Object.keys(R4_PCUR).forEach(c=>{const n=r4num(op[c]);n!==null&&(par[p[0]][c]=n)})});
-  return{venue:v,parents:par}}
+  const dep={};Object.keys(R4_DEPLOY).forEach(k=>{const od=(o.deploy||{})[k]||{};dep[k]={setup:r4num(od.setup)??R4_DEPLOY[k].setup,monthly:r4num(od.monthly)??R4_DEPLOY[k].monthly}});
+  return{venue:v,parents:par,deploy:dep}}
 
 async function r4loadPrices(force){
   if(R4PRICE.loading||(R4PRICE.loaded&&!force))return;
@@ -50,7 +51,7 @@ function R4Prices(){
   w.useEffect(()=>{R4PRICE.loaded&&d===null&&setD(r4clone(cur))},[R4PRICE.loaded,R4PRICE.at]);
   const wrap=(...ch)=>r4h("section",{className:"mx-auto max-w-5xl px-4 sm:px-6 py-14"},
     r4h("div",{className:"mb-8"},r4h("p",{className:"r4-k",style:{color:R4C.lemon}},"Admin Portal"),r4h("h1",{className:"text-4xl sm:text-5xl tracking-tight mb-3"},"Price editor"),
-      r4h("p",{className:"text-[#B8B8B8] m-0"},"Set the prices visitors see on Protected Venue and Cover my parents. Changes show on the website as soon as you save. No rebuild needed.")),...ch);
+      r4h("p",{className:"text-[#B8B8B8] m-0"},"Set the prices visitors see on Protected Venue, Cover my parents and Bring 4040 to your state. Changes show on the website as soon as you save. No rebuild needed.")),...ch);
   if(!r4canPrice())return wrap(r4h("div",{className:"r4-sheet",style:{borderColor:"#2A2A2A",maxWidth:"none"}},
     r4h("p",{className:"m-0 text-[#D8D8D8]"},N.session?"Only an administrator can change prices. Ask your administrator for access.":"Sign in as an administrator to change prices."),
     r4h("a",{href:jt("staff"),className:"r4-btn",style:{background:R4C.lemon,marginTop:14,display:"inline-flex",alignItems:"center",textDecoration:"none"}},"Staff sign-in")));
@@ -101,5 +102,8 @@ function R4Prices(){
       field("Out and About add-on",V.outAbout,x=>setV(["outAbout"],x),def.venue.outAbout,"$")),
     ...R4_PPLANS.map(p=>group("Cover my parents · "+p[1],p[2]+". A month, in each currency.",
       ...Object.keys(R4_PCUR).map(c=>field(c,d.parents[p[0]][c],x=>setP(p[0],c,x),def.parents[p[0]][c],R4_PCUR[c][0])))),
+    ...R4_DPHASES.map(([n,name])=>group("State deployment · Phase "+n+" · "+name,"US dollars. Setup is paid once; running costs are monthly.",
+      ...R4_DMODS.filter(m=>m[1]===n).flatMap(m=>[field(m[2]+" · setup"+(m[6]?" (each)":""),d.deploy[m[0]].setup,x=>setD(o=>{const q=r4clone(o);q.deploy[m[0]].setup=x;return q}),def.deploy[m[0]].setup,"$"),
+        field(m[2]+" · monthly"+(m[6]?" (each)":""),d.deploy[m[0]].monthly,x=>setD(o=>{const q=r4clone(o);q.deploy[m[0]].monthly=x;return q}),def.deploy[m[0]].monthly,"$")]))),
     r4h("div",{className:"flex flex-wrap justify-end gap-2",style:{marginTop:16}},
       r4h("button",{type:"button",className:"r4-btn",disabled:busy,style:{background:R4C.lemon},onClick:save},busy?"Saving…":"Save prices")))}

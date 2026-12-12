@@ -21,6 +21,7 @@ Live site (once connected): **https://rescue4040.com**
 | `build/public.js` | The public-site restructure: home doors, the Who we serve page with every revenue line, the technical pack links, and photo slots. |
 | `build/venue.js` | Protected Venue (`#/venue`): the carousel (Protected venues, Protected events, Cover my parents, Out and About), venue plans and sign-up, one-off event cover. All placeholder USD prices are in `R4_VPRICE` at the top. |
 | `build/prices.js` | The Admin Portal price editor (`#/prices`) and the price store every page reads. |
+| `build/deploy.js` | Bring 4040 to your state (`#/deploy`), the video wall (`#/wall`), and the Deployment and Video wall tabs in the launch kit. |
 | `build/public_edits.py` | The text edits for the public-site restructure (menus, home page, caller-voice copy, removed claims). |
 | `build/pack.py` | Builds the technical pack: `rescue4040-technical-pack.html` and `.pdf` at the top of the repo. |
 | `images/` | Real photos for the site. See `images/README.md` for every slot and its file name. |
@@ -122,6 +123,16 @@ Every edit in `build.py` states how many times its text must appear in the app. 
 * **Live mode:** prices save to Supabase (table `site_prices`) and show for every visitor at once, with no rebuild. Anyone can read them; only an administrator can change them. Run `supabase/migrations-2026-12-12-site-prices.sql` once in Supabase (it is also in `schema.sql`).
 * **Training mode:** prices save to the browser only.
 * Defaults live in `R4_VPRICE` (`build/venue.js`) and `R4_PPLANS` (`build/partners.js`). Reset to defaults is one button.
+
+### 9. States and provinces join at their own pace (`#/deploy`, `#/wall`)
+
+* **Bring 4040 to your state (`#/deploy`, in More and the footer).** Any state, province, region or county in any of Africa's 54 countries can plan and sign up. States are listed for Nigeria (36 and the FCT), Ghana, Kenya, South Africa, Rwanda, Cameroon and Senegal; elsewhere they type their own.
+* **Four phases, chosen part by part:** Connect (4040 live, answered at the Parent Dispatch Centre; liaison desk), Respond (drone hubs, responders, hospitals, 4040 Heroes), Command (own State Dispatch Centre, video wall, 24/7 team), Extend (more drone hubs, air and marine standby).
+* **Pace:** fast (12 months), steady (24), gradual (36), or **fit my budget**: type a yearly budget and each phase starts only when the savings cover its setup and the budget can keep paying its running costs. The page shows a timeline, spend per year, total setup and monthly running cost. Sign-ups go to the Team inbox.
+* **One network.** Each state is a centre with its own dispatch board and video wall. Countries and the **Parent Dispatch Centre** are views that roll the centres up. Until a state has its own centre, its calls are answered at the parent.
+* **Video wall (`#/wall`, staff).** Administrators see the Parent Dispatch Centre wall (a tile per state, with active and critical emergencies and free units), national views per country, and every state's wall. A state's staff see their own. Each centre's wall is 2×2, 3×3 or 4×4, with screens chosen from: live map, incident queue, today at a glance, units, hospitals, drone feeds, caller video and the parent link. **Full screen** for the wall's controller PC. In live mode other boards refresh every 15 seconds.
+* **Launch kit (`#/countries`).** Administrators add a state or province centre (not just a country), and track it in two new tabs: **Deployment** (current phase, pace, budget, date signed, status of each part) and **Video wall** (layout and screens).
+* **Prices:** placeholders in US dollars in `R4_DEPLOY` (`build/deploy.js`), editable for every part in the Admin Portal price editor.
 
 ## Training mode and live mode
 

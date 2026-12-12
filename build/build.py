@@ -13,7 +13,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js", "venue.js", "prices.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
+features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js", "venue.js", "prices.js", "deploy.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
 vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
 import json
 cfg_path = HERE / "config.json"
@@ -214,6 +214,10 @@ EDITS = [
     # ---------- December 2026 · Admin Portal price editor (build/prices.js) ----------
     ('"inbox","venue"],Np=', '"inbox","venue","prices"],Np=', 1),
     ('case"venue":return e.jsx(R4Venue,{});', 'case"venue":return e.jsx(R4Venue,{});case"prices":return e.jsx(R4Prices,{});', 1),
+    # ---------- December 2026 · State deployment and video walls (build/deploy.js) ----------
+    ('"venue","prices"],Np=', '"venue","prices","deploy","wall"],Np=', 1),
+    ('case"prices":return e.jsx(R4Prices,{});', 'case"prices":return e.jsx(R4Prices,{});case"deploy":return e.jsx(R4Deploy,{});case"wall":return e.jsx(R4Wall,{});', 1),
+    ('const R4MAP={"venue":"cover",', 'const R4MAP={"deploy":"government","venue":"cover",', 1),
 ]
 
 sys.path.insert(0, str(HERE))

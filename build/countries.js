@@ -123,8 +123,8 @@ function r4readiness(c,packs,hospOnBoard){const g=c.config,langs=g.languages||[]
 /* ---------- red bar at the top: country picker and the right number ---------- */
 function R4TopBar(){r4useNet();const L=r4centres(),c=r4selCentre(),live=c&&c.status==="live",nums=r4agencyNums(c).slice(0,2);
   const sel=r4h("select",{className:"r4-countrypick","aria-label":"Your country",value:c?c.id:"",onChange:ev=>r4pickCentre(ev.target.value)},
-    r4h("optgroup",{label:"Live"},L.filter(x=>x.status==="live").map(x=>r4h("option",{key:x.id,value:x.id},r4flag(x.config.iso)+" "+x.country+(L.filter(y=>y.country===x.country).length>1?" · "+x.config.city:"")))),
-    L.some(x=>x.status!=="live")?r4h("optgroup",{label:"Coming soon"},L.filter(x=>x.status!=="live").map(x=>r4h("option",{key:x.id,value:x.id},r4flag(x.config.iso)+" "+x.country+" · coming soon"))):null);
+    r4h("optgroup",{label:"Live"},L.filter(x=>x.status==="live").map(x=>r4h("option",{key:x.id,value:x.id},r4flag(x.config.iso)+" "+x.country+(L.filter(y=>y.country===x.country).length>1?" · "+r4centreSub(x):"")))),
+    L.some(x=>x.status!=="live")?r4h("optgroup",{label:"Coming soon"},L.filter(x=>x.status!=="live").map(x=>r4h("option",{key:x.id,value:x.id},r4flag(x.config.iso)+" "+x.country+(x.config.sub?" · "+x.config.sub:"")+" · coming soon"))):null);
   return r4h("div",{className:"bg-[#F05D5E] text-black text-[13px] font-semibold text-center px-4 py-2 r4-topbar"},
     live?r4h("span",null,"In danger right now? Call or text ",r4h("a",{href:"tel:"+c.short_code,className:"underline font-extrabold"},c.short_code)," on any network")
       :r4h("span",null,"Rescue4040 is coming to "+(c?c.country:"your country")+". In danger now? ",nums.length?nums.map((a,i)=>r4h("span",{key:i},i?" · ":"","Call ",r4h("a",{href:"tel:"+a.phone.replace(/[^\d+]/g,""),className:"underline font-extrabold"},a.phone)," ("+a.name.replace(/\s*\(.*\)$/,"")+")")):"Call your national emergency number."),
@@ -133,25 +133,27 @@ function R4TopBar(){r4useNet();const L=r4centres(),c=r4selCentre(),live=c&&c.sta
 /* ---------- Where we operate + launch kit ---------- */
 function R4Countries(){
   const N=r4useNet(),{state:S}=Ls(),L=r4centres(),packs=r4packs(r4loadPacks()),manage=r4canManage();
-  const[edit,setEdit]=w.useState(null),[isNew,setIsNew]=w.useState(!1),[add,setAdd]=w.useState("");
+  const[edit,setEdit]=w.useState(null),[isNew,setIsNew]=w.useState(!1),[add,setAdd]=w.useState(""),[addSub,setAddSub]=w.useState("");
   const live=L.filter(x=>x.status==="live"),soon=L.filter(x=>x.status!=="live"),have=new Set(L.map(x=>x.config.iso));
-  const start=()=>{const c=r4presetCentre(add);if(!c)return;if(L.some(x=>x.id===c.id))c.id=c.id+"-2";setIsNew(!0);setEdit(c)};
+  const start=()=>{const c=r4presetState(add,addSub.trim());if(!c)return;if(L.some(x=>x.id===c.id))c.id=c.id+"-2";setIsNew(!0);setEdit(c)};
   const card=c=>{const rd=r4readiness(c,packs,c.id==="ng-lagos"?S.hospitals.length:0);const col=c.status==="live"?R4C.lemon:c.status==="ready"?R4C.yellow:R4C.orange;
     return r4h("div",{key:c.id,className:"r4-ccard",style:{borderColor:col+"66"}},
-      r4h("div",{className:"flex items-start justify-between gap-3"},r4h("div",null,r4h("div",{className:"r4-cflag"},r4flag(c.config.iso)),r4h("h3",{className:"text-xl m-0"},c.country),r4h("p",{className:"r4-muted"},c.config.city)),
+      r4h("div",{className:"flex items-start justify-between gap-3"},r4h("div",null,r4h("div",{className:"r4-cflag"},r4flag(c.config.iso)),r4h("h3",{className:"text-xl m-0"},r4centreSub(c)),r4h("p",{className:"r4-muted"},c.country+(c.status!=="live"&&c.config.deployment?" · phase "+(c.config.deployment.phase||1):""))),
         r4h("span",{className:"r4-chip",style:{color:col,background:col+"22"}},c.status==="live"?"LIVE":c.status==="ready"?"READY":"COMING SOON")),
       r4h("ul",{className:"r4-feat",style:{margin:"14px 0"}},[["Call or text",c.status==="live"?c.short_code:"Not yet"],["Currency",c.currency+(+c.config.prices.basic>0?" · from "+(+c.config.prices.basic).toLocaleString()+"/month":"")],["Languages",(c.config.languages||[]).map(l=>R4_LANG_NAMES[l]||l).join(", ")]].map(([k,v])=>r4h("li",{key:k},r4h("b",{className:"text-white",style:{minWidth:92}},k),r4h("span",null,v)))),
       manage?r4h("div",null,r4h("div",{className:"r4-bar"},r4h("i",{style:{width:rd.pct+"%",background:col}})),r4h("div",{className:"flex items-center justify-between mt-2"},r4h("span",{className:"r4-muted",style:{fontSize:12}},"Launch readiness "+rd.pct+"% · "+rd.done+" of "+rd.total),r4h("button",{type:"button",className:"r4-mini",onClick:()=>{setIsNew(!1);setEdit(JSON.parse(JSON.stringify(c)))}},"Manage")))
         :c.status==="live"?r4h("button",{type:"button",className:"r4-mini",onClick:()=>r4pickCentre(c.id)},"Use this country"):null)};
   return r4h("div",null,
-    e.jsx(Zn,{eyebrow:"Across Africa",title:"One network.",accent:"Country by country.",color:R4C.lemon,children:"Rescue4040 launches one country at a time, each with its own dispatch centre, short code, partner agencies, hospitals and languages, all on the same drone-first, 12-minute model."}),
+    e.jsx(Zn,{eyebrow:"Across Africa",title:"One network.",accent:"Country by country.",color:R4C.lemon,children:"Rescue4040 launches country by country and state by state, each with its own dispatch board and video wall, partner agencies, hospitals and languages, all linked to the Parent Dispatch Centre on the same drone-first, 12-minute model."}),r4h("section",{className:"border-b border-[#2A2A2A]"},r4h("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-8"},r4h("a",{href:jt("deploy"),className:"r4-door-wide",style:{borderColor:R4C.orange}},r4h("span",null,r4h("span",{className:"r4-chip",style:{color:R4C.orange,background:R4C.orange+"22"}},"For governments"),r4h("b",null,"Bring 4040 to your state, at your budget’s pace."),r4h("span",{className:"r4-muted"},"Plan the parts and the pace, see the yearly spend, and sign up.")),r4h("i",null,"Plan your deployment →")))),
     r4h("section",{className:"border-b border-[#2A2A2A]"},r4h("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-14"},
       e.jsx(jd,{color:mt.lemon,children:"Live now"}),r4h("div",{className:"r4-cgrid mt-6"},live.map(card)),
       soon.length?r4h("div",{style:{marginTop:40}},e.jsx(jd,{color:mt.orange,children:"Coming soon"}),r4h("div",{className:"r4-cgrid mt-6"},soon.map(card))):null)),
     manage?r4h("section",{className:"border-b border-[#2A2A2A]"},r4h("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-14"},
-      e.jsx(jd,{color:mt.orange,children:"Country launch kit"}),r4h("h2",{className:"text-3xl sm:text-5xl tracking-tight mt-3 mb-3"},"Launch a new country."),
+      e.jsx(jd,{color:mt.orange,children:"Country launch kit"}),r4h("h2",{className:"text-3xl sm:text-5xl tracking-tight mt-3 mb-3"},"Launch a country or a state."),
       r4h("p",{className:"text-[#B8B8B8] mb-6"},r4live()?"Pick a country. Its currency, time zone, main city and languages fill in for you. Fill in the rest, work through the checklist, then switch it live.":"Training mode: countries you add here are saved in this browser only. Once the site is connected, administrators manage countries for everyone."),
       r4h("div",{className:"flex flex-wrap gap-3"},r4h("select",{className:"r4-input",style:{maxWidth:360},value:add,onChange:ev=>setAdd(ev.target.value),"aria-label":"Country to launch"},r4h("option",{value:""},"Choose a country…"),R4_AFRICA.map(a=>r4h("option",{key:a[0],value:a[0]},r4flag(a[0])+" "+a[1]+(have.has(a[0])?" (added)":"")))),
+        add?(R4_SUBDIV[add]?r4h("select",{className:"r4-input",style:{maxWidth:280},value:addSub,onChange:ev=>setAddSub(ev.target.value),"aria-label":r4subLabel(add)},r4h("option",{value:""},"Whole country (main city)"),R4_SUBDIV[add][1].map(s=>r4h("option",{key:s,value:s,disabled:L.some(x=>x.id===r4stateId(add,s))},s+(L.some(x=>x.id===r4stateId(add,s))?" (added)":""))))
+          :r4h("input",{className:"r4-input",style:{maxWidth:280},value:addSub,placeholder:r4subLabel(add)+" (optional)",onChange:ev=>setAddSub(ev.target.value)})):null,
         r4h("button",{type:"button",className:"r4-btn",style:{background:R4C.orange,opacity:add?1:.5},disabled:!add,onClick:start},"Start launch kit")))):null,
     edit?e.jsx(R4CentreEditor,{c:edit,isNew,onClose:()=>setEdit(null),hospOnBoard:edit.id==="ng-lagos"?S.hospitals.length:0,packs}):null);
 }
@@ -161,7 +163,7 @@ function R4CentreEditor({c:c0,isNew,onClose,hospOnBoard,packs}){
   const g=c.config,set=(k,v)=>setC({...c,[k]:v}),setG=(k,v)=>setC({...c,config:{...g,[k]:v}});
   const rd=r4readiness(c,packs,hospOnBoard);
   const save=async st=>{setBusy(!0);const n={...c,status:st||c.status};const err=await r4saveCentre(n,isNew);setBusy(!1);if(err){setMsg({ok:!1,t:err});return}setC(n);setMsg({ok:!0,t:st==="live"?c.country+" is live. The red bar now shows "+c.short_code+" there.":"Saved."});if(isNew)onClose()};
-  const T=[["basics","Basics"],["agencies","Agencies"],["hospitals","Hospitals"],["languages","Languages"],["prices","Plans & prices"],["checklist","Checklist · "+rd.pct+"%"]];
+  const T=[["basics","Basics"],["deploy","Deployment"],["wall","Video wall"],["agencies","Agencies"],["hospitals","Hospitals"],["languages","Languages"],["prices","Plans & prices"],["checklist","Checklist · "+rd.pct+"%"]];
   const inp=(l,v,f,o={})=>r4h("label",{className:"r4-label"+(o.wide?" r4-wide":"")},l,r4h("input",{className:"r4-input",value:v??"",onChange:ev=>f(ev.target.value),type:o.type||"text",placeholder:o.ph||""}));
   const agencies=g.agencies,hosp=g.hospitals;
   const body=tab==="basics"?r4h("div",{className:"r4-form"},
@@ -170,6 +172,8 @@ function R4CentreEditor({c:c0,isNew,onClose,hospOnBoard,packs}){
       inp("Time zone",c.timezone,v=>set("timezone",v)),inp("Dialling code",g.dial,v=>setG("dial",v)),
       inp("Map centre · latitude",g.map.lat,v=>setG("map",{...g.map,lat:+v}),{type:"number"}),inp("Map centre · longitude",g.map.lng,v=>setG("map",{...g.map,lng:+v}),{type:"number"}),
       r4h("p",{className:"r4-muted r4-wide",style:{fontSize:12}},"Centre code: ",r4h("span",{className:"r4-ref"},c.id),". The dispatch board for this centre opens on its map centre."))
+    :tab==="deploy"?e.jsx(R4DeployTab,{c,setG})
+    :tab==="wall"?e.jsx(R4WallTab,{c,setG})
     :tab==="agencies"?r4h("div",{className:"grid gap-3"},
       r4h("p",{className:"text-sm text-[#D8D8D8] m-0"},"The national and city services Rescue4040 works with. Numbers with a name show on the Get help page and in the red bar until Rescue4040 is live. Tick “Partner” once an agreement is signed."),
       agencies.map((a,i)=>r4h("div",{key:i,className:"r4-agrow"},
@@ -207,7 +211,7 @@ function R4CentreEditor({c:c0,isNew,onClose,hospOnBoard,packs}){
   return r4h("div",{className:"r4-modal",role:"dialog","aria-modal":"true","aria-label":"Launch kit for "+c.country},
     r4h("div",{className:"r4-sheet",style:{borderColor:R4C.orange,maxWidth:900}},
       r4h("div",{className:"r4-sheet-head"},r4h("div",null,r4h("span",{className:"r4-chip",style:{color:R4C.orange,background:R4C.orange+"22"}},"LAUNCH KIT · "+(c.status==="live"?"LIVE":c.status==="ready"?"READY":"SETTING UP")),
-          r4h("h2",{className:"r4-sheet-title"},r4flag(g.iso)+" "+c.country),r4h("p",{className:"r4-muted"},c.name+" · readiness "+rd.pct+"%")),
+          r4h("h2",{className:"r4-sheet-title"},r4flag(g.iso)+" "+(g.sub?g.sub+", ":"")+c.country),r4h("p",{className:"r4-muted"},c.name+" · readiness "+rd.pct+"%")),
         r4h("button",{type:"button",className:"r4-x","aria-label":"Close",onClick:onClose},"×")),
       r4h("div",{className:"r4-bar",style:{marginBottom:16}},r4h("i",{style:{width:rd.pct+"%",background:rd.pct===100?R4C.lemon:R4C.orange}})),
       r4h("div",{className:"r4-tabs"},T.map(([k,l])=>r4h("button",{key:k,type:"button",className:"r4-tab"+(tab===k?" r4-tab-on":""),onClick:()=>setTab(k)},l))),

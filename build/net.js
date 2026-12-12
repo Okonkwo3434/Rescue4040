@@ -10,7 +10,7 @@
    The rules about who can see what live in supabase/schema.sql.
    ===================================================================== */
 const R4_CFG_KEY="rescue4040-config";
-const R4_OPS_ROUTES=["dispatch","responder","hospital-portal","relief-cases"];
+const R4_OPS_ROUTES=["dispatch","responder","hospital-portal","relief-cases","wall"];
 const r4cfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(R4_CFG_KEY)||"{}")}catch{}const b=window.R4_CONFIG||{};return{url:(c.url||b.supabaseUrl||"").trim(),key:(c.key||b.supabaseAnonKey||"").trim(),centre:c.centre||b.centre||"ng-lagos",ice:c.ice||b.ice||null,local:!!(c.url&&c.key)}};
 const r4seen=new Set();
 const r4aid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
@@ -151,7 +151,7 @@ function R4Staff(){
   const wrap=(...ch)=>r4h("section",{className:"mx-auto max-w-3xl px-4 sm:px-6 py-14"},head,...ch,r4live()&&c.local?r4h("button",{type:"button",className:"r4-mini",style:{marginTop:16},onClick:()=>{try{localStorage.removeItem(R4_CFG_KEY)}catch{}location.reload()}},"Disconnect this browser (back to training mode)"):null);
 
   if(!r4live())return wrap(card(
-    r4h("p",{className:"r4-k",style:{color:R4C.orange}},"Training mode"),r4h("p",{className:"text-sm text-[#D8D8D8]",style:{marginTop:0}},"Admin tools: ",r4h("a",{href:jt("prices"),className:"text-white"},"Price editor")," · ",r4h("a",{href:jt("inbox"),className:"text-white"},"Team inbox")," · ",r4h("a",{href:jt("countries"),className:"text-white"},"Country launch kit")),r4h("h2",{className:"text-2xl mb-2"},"Connect this site to its database"),
+    r4h("p",{className:"r4-k",style:{color:R4C.orange}},"Training mode"),r4h("p",{className:"text-sm text-[#D8D8D8]",style:{marginTop:0}},"Admin tools: ",r4h("a",{href:jt("prices"),className:"text-white"},"Price editor")," · ",r4h("a",{href:jt("wall"),className:"text-white"},"Video wall")," · ",r4h("a",{href:jt("inbox"),className:"text-white"},"Team inbox")," · ",r4h("a",{href:jt("countries"),className:"text-white"},"Country launch kit")),r4h("h2",{className:"text-2xl mb-2"},"Connect this site to its database"),
     r4h("p",{className:"text-sm text-[#D8D8D8] mb-4"},"Right now everything runs in this browser for training and partner walk-throughs. To go live, paste the Project URL and the public (anon) key from Supabase → Project Settings → API. The setup guide in the repository explains each step."),
     r4h("div",{className:"r4-form"},r4h("label",{className:"r4-label r4-wide"},"Project URL",r4h("input",{className:"r4-input",placeholder:"https://xxxx.supabase.co",value:f.url,onChange:sf("url")})),
       r4h("label",{className:"r4-label r4-wide"},"Public (anon) key",r4h("input",{className:"r4-input",value:f.key,onChange:sf("key")})),
@@ -191,7 +191,7 @@ function R4Staff(){
       r4h("div",{className:"flex flex-wrap items-center justify-between gap-3"},r4h("div",null,r4h("p",{className:"r4-k",style:{marginBottom:4}},"Signed in"),r4h("h2",{className:"text-2xl m-0"},N.staff.full_name||N.session.user.email),
         r4h("p",{className:"r4-muted"},N.staff.role+" · "+cn)),out),
       r4h("div",{className:"flex flex-wrap gap-2 mt-4"},r4h("span",{className:"r4-live",style:N.status==="live"&&N.rt==="SUBSCRIBED"?{}:{color:R4C.orange,borderColor:R4C.orange+"55"}},r4h("i",{style:N.status==="live"&&N.rt==="SUBSCRIBED"?{}:{background:R4C.orange}}),N.status==="live"?(N.rt==="SUBSCRIBED"?"Live board connected":"Reconnecting…"):N.status),
-        [...R4_OPS_ROUTES,"inbox","countries",...(N.staff.role==="admin"?["prices"]:[])].map(r=>r4h("a",{key:r,href:jt(r),className:"r4-mini"},{dispatch:"Dispatch Centre",responder:"Responder app","hospital-portal":"Hospital portal","relief-cases":"Relief case desk",inbox:"Team inbox",countries:"Country launch kit",prices:"Price editor"}[r]))),
+        [...R4_OPS_ROUTES,"inbox","countries",...(N.staff.role==="admin"?["prices"]:[])].map(r=>r4h("a",{key:r,href:jt(r),className:"r4-mini"},{dispatch:"Dispatch Centre",responder:"Responder app","hospital-portal":"Hospital portal","relief-cases":"Relief case desk",inbox:"Team inbox",countries:"Country launch kit",prices:"Price editor",wall:"Video wall"}[r]))),
       N.error?r4h("p",{className:"text-sm mt-3 mb-0",style:{color:R4C.orange}},N.error):null,note),
     N.staff.role==="admin"?r4h("div",{className:"r4-sheet",style:{borderColor:"#2A2A2A",maxWidth:"none",marginTop:16}},
       r4h("p",{className:"r4-k"},"Waiting for approval · "+team.reqs.length),
