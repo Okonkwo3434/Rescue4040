@@ -104,28 +104,16 @@ function R4Photo({name,k,className:c,style:st,label:lb}){
   const fx=(window.R4_PHOTO_FX||{})[name];
   return r4h("img",{src:/^https?:/.test(f)?f:"/images/"+f,alt:lb||"",loading:"lazy",className:(c||"")+" r4-photo",style:fx?{...(st||{}),filter:fx,transform:"scale(1.05)"}:st,onError:()=>setBad(!0)})}
 
-/* ---------- B2VI page: grant funding for the Dispatch Centre ---------- */
+/* ---------- B2VI page: how money given is accounted for ---------- */
 function R4DispatchFund(){
   const C="#F05D5E";
-  const builds=[
-    ["The Dispatch Centre","Call-taking stations and the dispatch dashboard, staffed around the clock by trained dispatchers who answer every 4040 call and text."],
-    ["The video wall","Live drone feeds and scene reports on one wall, so dispatchers see what is happening before they send anyone."],
-    ["Drone first response","Drones that reach the scene first and tell dispatch what is needed: an ambulance, a fire crew, a boat or an airlift."],
-    ["People and partners","Dispatcher training, 4040 Heroes in the community, and live links to partner hospitals and agencies such as NEMA."]];
   const account=[
-    ["Kept separate","Grant money is held apart from operating income and spent only on what we agree with you."],
-    ["Reported against milestones","You get regular reports on build progress, calls answered, response times and outcomes."],
-    ["Open to inspection","Every Relief Fund payout appears on the impact dashboard. Funders can visit the Dispatch Centre."]];
+    ["Kept separate","Gifts, sponsorships and grants are held apart from operating income and spent only on what was agreed with the giver."],
+    ["Reported regularly","Donors and sponsors receive regular reports on calls answered, response times, people helped and outcomes."],
+    ["Open to inspection","Every Relief Fund payout appears on the impact dashboard, and partners are welcome to visit the Dispatch Centre."]];
   return r4h("section",{className:"border-b border-[#2A2A2A] bg-[#0d0d0d]"},r4h("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-14"},
-    e.jsx(jd,{color:C,children:"For funders and foundations"}),
-    r4h("h2",{className:"text-3xl sm:text-5xl tracking-tight mt-3 mb-4"},"Fund the room where every rescue begins."),
-    r4h("p",{className:"text-[#B8B8B8] max-w-3xl mb-8"},"The Relief Fund pays for each rescue. The Dispatch Centre is what makes rescue possible at all. It answers the call, sends the drone and activates the right responders, with help activated within 12 minutes as our design target. We are raising grant funding to build it, starting with Lagos. Every person this page protects reaches help through it."),
-    r4h("div",{className:"grid sm:grid-cols-2 gap-4 mb-10"},builds.map(([t,b],i)=>r4h("div",{key:t,className:"p-5 rounded-2xl bg-[#111] border border-[#2A2A2A]"},
-      r4h("p",{className:"r4-k",style:{color:C,marginBottom:6}},"0"+(i+1)),
+    e.jsx(jd,{color:C,children:"For donors and sponsors"}),
+    r4h("h2",{className:"text-3xl sm:text-5xl tracking-tight mt-3 mb-8"},"How every gift is accounted for."),
+    r4h("div",{className:"grid sm:grid-cols-3 gap-4 mb-8"},account.map(([t,b])=>r4h("div",{key:t,className:"p-5 rounded-2xl bg-[#111] border border-[#2A2A2A]"},
       r4h("h3",{className:"text-lg mb-1"},t),r4h("p",{className:"text-[#B8B8B8] text-sm m-0"},b)))),
-    r4h("h3",{className:"text-2xl mb-4"},"How we account for your grant"),
-    r4h("div",{className:"grid gap-3 mb-8"},account.map(([t,b])=>r4h("div",{key:t,className:"p-5 rounded-2xl bg-[#111] border border-[#2A2A2A]"},
-      r4h("h3",{className:"text-lg mb-1"},t),r4h("p",{className:"text-[#B8B8B8] text-sm m-0"},b)))),
-    r4h("div",{className:"flex flex-wrap gap-2"},
-      r4h("a",{href:R4_PACK.pdf,download:"",className:"r4-btn",style:{background:C}},"Download the technical pack"),
-      r4h("a",{href:jt("partners"),className:"inline-flex items-center h-11 px-5 rounded-xl border border-[#2A2A2A] hover:border-[#BCED09] text-white font-bold no-underline"},"Talk to us about a grant"))))}
+    r4h("a",{href:jt("partners"),className:"inline-flex items-center h-11 px-5 rounded-xl border border-[#2A2A2A] hover:border-[#BCED09] text-white font-bold no-underline"},"Talk to us about giving")))}
