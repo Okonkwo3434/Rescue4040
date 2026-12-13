@@ -116,6 +116,9 @@ EDITS = [
      'children:"Full reporting"}),e.jsx("p",{className:"text-sm text-neutral-400",children:"Receive detailed reports on every naira you give, for your board and your auditors."})', 1),
     ('children:"Tax Receipt Provided"', 'children:"Receipt provided"', 1),
 
+    # ---------- B2VI page: grant funding section for the Dispatch Centre ----------
+    ('}),mine.length?e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-12",children:[e.jsx(jd,{color:S.color,children:"Your requests on this device"})',
+     '}),k==="vulnerable"?e.jsx(R4DispatchFund,{}):null,mine.length?e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-12",children:[e.jsx(jd,{color:S.color,children:"Your requests on this device"})', 1),
     # ---------- plan names: B2C, B2B, B2G, B2VI ----------
     ('"B2B, B2G, and B2I emergency response plans with 4040 short code access"', '"B2C, B2B, B2G and B2VI emergency response plans with 4040 short code access"', 1),
     ('"Access to B2B, B2G, and B2I contract opportunities"', '"Access to B2C, B2B, B2G and B2VI contract opportunities"', 1),
