@@ -6,6 +6,12 @@ of insurance ("cover", "covered", "coverage") for plans, and says plainly what a
 plan pays for. "Cover my parents" becomes "Care for my parents". The Relief Fund,
 which pays for people who cannot pay, is described as "paid for", not "covered".
 
+Relief Fund promise (Awele, 15 Dec 2026): the rescue and the ride to hospital are
+always free for people who cannot pay. Emergency treatment and family relief are
+paid 100% where a state or local government co-funds the Fund; elsewhere at agreed
+partner rates, as far as the Fund allows. Airlift is sent when medically necessary,
+and insurers get a scene report only with the patient's consent.
+
 Applied to the finished app, after the new components are woven in, so it reaches
 both the compiled app and build/*.js. Each edit states how many times its text
 must appear, and the build stops if any count is wrong.
@@ -118,6 +124,33 @@ WORDING = [
     ("Cover enrolment (", "Plan enrolment (", 1),
     ("Cover tier", "Plan tier", 1),
     ("✓ Emergency service coverage confirmed. Priority response authorized.", "✓ Membership confirmed. Priority response authorised.", 1),
+    ("If you cannot pay, the Fund pays for your rescue and treatment, and supports your family with bills, transport and care afterwards.", "If you cannot pay, your rescue is free. Where your state or local government co-funds the Fund, it also pays your emergency treatment in full and supports your family with bills, transport and care afterwards.", 1),
+    ("\"Rescue and treatment paid in full\"", "\"Rescue free for anyone who cannot pay\"", 1),
+    ("\"Help with medical bills\"", "\"Treatment paid in full where government co-funds\"", 1),
+    ("A fixed share of every plan goes to the Relief Fund, which pays in full for people who cannot pay.", "A fixed share of every plan goes to the Relief Fund, which pays for the rescue of people who cannot pay.", 1),
+    ("\"title\": \"Paid for in full,\", \"accent\": \"by the Relief Fund.\"", "\"title\": \"Rescued free,\", \"accent\": \"whatever they can pay.\"", 1),
+    ("For people who cannot pay, the Relief Fund pays 100% of every cost: rescue, transport, emergency hospital treatment and relief support. No invoice. No barrier. No one is asked for money in an emergency.", "No one is asked for money in an emergency. For people who cannot pay, the rescue and the ride to hospital are always free. Where a state or local government co-funds the Relief Fund, the Fund pays 100% of the rest too: emergency hospital treatment and relief support for the family. Elsewhere, it pays emergency treatment and family support at agreed partner rates, as far as the Fund allows.", 1),
+    ("Paid for in full by the Relief Fund. Refer someone, or sponsor their rescue.", "Rescued free by the Relief Fund, with treatment paid in full where government co-funds. Refer someone, or sponsor their rescue.", 1),
+    ("Rescue, treatment and support for the family afterwards, at no cost to them.", "A free rescue, with treatment and family support paid in full where government co-funds the Relief Fund.", 1),
+    ("Paid in full by the Relief Fund, which every plan and contract helps to fill.", "Paid by the Relief Fund, which every plan and contract helps to fill, and which government co-funding takes to 100%.", 1),
+    ("Their rescue, treatment and relief are paid in full by the Relief Fund.", "Their rescue is free. Where government co-funds the Relief Fund, their treatment and relief are paid in full too.", 1),
+    ("The Relief Fund pays in full for people who cannot pay. Plans, contracts and partners in the other groups fill it.", "The Relief Fund makes the rescue free for people who cannot pay. Plans, contracts and partners in the other groups fill it, and where a state or local government co-funds it, the Fund pays 100% of their emergency treatment and relief as well.", 1),
+    ("\"B2VI · Paid for in full\"", "\"B2VI · Rescued free\"", 1),
+    ("For those who cannot pay, the Fund pays everything.", "For those who cannot pay, the rescue is free.", 1),
+    ("Rescue, transport, emergency hospital treatment and relief support, with no invoice and no barrier.", "Rescue and transport with no invoice and no barrier. Where government co-funds the Fund, emergency hospital treatment and relief support are paid in full too; elsewhere, at agreed partner rates as far as the Fund allows.", 1),
+    ("People who cannot pay are rescued, treated and supported at no cost to them.", "People who cannot pay are rescued free, and fully treated and supported where government co-funds.", 1),
+    ("That is how people who cannot pay are rescued, treated and supported at no cost to them.", "That is how people who cannot pay are rescued free, and, where government co-funds the Fund, treated and supported at no cost to them.", 1),
+    ("so people who cannot pay are rescued at no cost to them.", "so people who cannot pay are rescued free.", 1),
+    ("No one is asked for money in an emergency. The Fund pays for people who cannot pay.", "No one is asked for money in an emergency. The Fund pays for the rescue of people who cannot pay, and for their treatment and relief in full where government co-funds it.", 1),
+    ("\"Relief Fund co-management\"", "\"Co-fund the Relief Fund: 100% for your citizens\"", 1),
+    ("Agencies can co-fund the Relief Fund, and every payout is reported to them monthly.", "When your state or LGA co-funds the Relief Fund, every citizen there who cannot pay gets 100% of their emergency treatment and family relief paid, not only the rescue. Every payout is reported to you monthly.", 1),
+    ("Model: a state co-funds the Relief Fund and Rescue4040 reports every payout to the agency monthly", "Model: a state co-funds the Relief Fund, so its citizens who cannot pay get 100% of their emergency treatment and relief paid, and Rescue4040 reports every payout to the agency monthly", 1),
+    ("Ambulance and medical airlift for critical incidents", "Ambulance, and medical airlift when the dispatcher judges it medically necessary", 1),
+    ("Medical helicopter airlift for critical incidents", "Medical helicopter airlift when medically necessary", 1),
+    ("Priority hospital placement and medical airlift for critical incidents", "Priority hospital placement, and medical airlift when medically necessary", 1),
+    ("Luxury ambulance and VIP medical airlift", "Luxury ambulance, and VIP medical airlift when medically necessary", 1),
+    ("VIP luxury ambulance and executive medical airlift", "VIP luxury ambulance, and executive medical airlift when medically necessary", 1),
+    ("Faster rescue for policyholders, and a scene report for every claim.", "Faster rescue for policyholders, and, with the patient’s consent, a scene report to support the claim.", 1),
     ("Pay monthly, or pay yearly at a discount. Your plan renews automatically and you can change it at any time.", "Pay monthly, or pay yearly at a discount. Your plan renews automatically and you can change it at any time. Your plan pays for the emergency response itself: dispatch, the drone, transport and a hospital that is ready for you. Hospital treatment is billed by the hospital and paid by you, your health insurer or HMO.", 1),
     ("Your fee is based on the number of staff you enrol and where they work.", "Your fee is based on the number of staff you enrol and where they work. The plan pays for the emergency response itself; hospital treatment stays with your staff health insurance or HMO.", 1),
     ("Prices are set in each currency, so you know exactly what leaves your account.", "Prices are set in each currency, so you know exactly what leaves your account. Plans pay for the response, the calls and the care team, not hospital bills: treatment is paid by your parent’s health insurer or HMO, or by you.", 1),
