@@ -22,6 +22,7 @@ Live site (once connected): **https://rescue4040.com**
 | `build/venue.js` | Protected Venue (`#/venue`): the carousel (Protected venues, Protected events, Cover my parents, Out and About), venue plans and sign-up, one-off event cover. All placeholder USD prices are in `R4_VPRICE` at the top. |
 | `build/prices.js` | The Admin Portal price editor (`#/prices`) and the price store every page reads. |
 | `build/deploy.js` | Bring 4040 to your state (`#/deploy`), the video wall (`#/wall`), and the Deployment and Video wall tabs in the launch kit. |
+| `build/wording.py` | Insurance-safe wording (Dec 2026): plans are a response service, not insurance, so "cover" becomes plan, protection or response; Cover my parents becomes Care for my parents; each plan page says what a plan pays for. Applied after the components are woven in. |
 | `build/public_edits.py` | The text edits for the public-site restructure (menus, home page, caller-voice copy, removed claims). |
 | `build/pack.py` | Builds the technical pack: `rescue4040-technical-pack.html` and `.pdf` at the top of the repo. |
 | `images/` | Real photos for the site. See `images/README.md` for every slot and its file name. |

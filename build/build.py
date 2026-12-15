@@ -267,6 +267,14 @@ if out.count(anchor) != 1:
     sys.exit("page-switch anchor not found")
 out = out.replace(anchor, features + "\n" + anchor)
 
+# insurance-safe wording for plans (build/wording.py), across the app and the woven components
+from wording import WORDING
+for old, new, n in WORDING:
+    c = out.count(old)
+    if c != n:
+        sys.exit(f"Wording edit expected {n} match(es) but found {c}:\n  {old[:120]}")
+    out = out.replace(old, new)
+
 # Supabase library and site settings, loaded before the app
 head_scripts = (
     "<script>window.R4_PHOTOS=" + json.dumps(photos) + ";window.R4_PHOTO_FX=" + json.dumps(photo_fx) + ";</script>\n"
@@ -284,4 +292,4 @@ if out.count("</head>") != 1:
 out = out.replace("</head>", f'<style id="r4-dec26">\n{css}\n</style></head>')
 
 (ROOT / "index.html").write_text(out, encoding="utf-8")
-print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {n_io} domain references updated · {len(photos)} photo slots filled")
+print(f"index.html written · {len(out):,} characters · {len(EDITS)} edits applied · {len(WORDING)} wording edits · {n_io} domain references updated · {len(photos)} photo slots filled")
