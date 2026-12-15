@@ -24,7 +24,7 @@ function r4mergePrices(over){
   ["eventDiscount","outAbout"].forEach(k=>{const n=r4num(ov[k]);n!==null&&(v[k]=n)});
   const par={};R4_PPLANS.forEach(p=>{par[p[0]]={...p[3]};const op=(o.parents||{})[p[0]]||{};Object.keys(R4_PCUR).forEach(c=>{const n=r4num(op[c]);n!==null&&(par[p[0]][c]=n)})});
   const dep={};Object.keys(R4_DEPLOY).forEach(k=>{const od=(o.deploy||{})[k]||{};dep[k]={setup:r4num(od.setup)??R4_DEPLOY[k].setup,monthly:r4num(od.monthly)??R4_DEPLOY[k].monthly}});
-  return{venue:v,parents:par,deploy:dep}}
+  return{venue:v,parents:par,deploy:dep,cofund:Array.isArray(o.cofund)?r4clone(o.cofund):[]}}
 
 async function r4loadPrices(force){
   if(R4PRICE.loading||(R4PRICE.loaded&&!force))return;
@@ -51,7 +51,7 @@ function R4Prices(){
   w.useEffect(()=>{R4PRICE.loaded&&d===null&&setD(r4clone(cur))},[R4PRICE.loaded,R4PRICE.at]);
   const wrap=(...ch)=>r4h("section",{className:"mx-auto max-w-5xl px-4 sm:px-6 py-14"},
     r4h("div",{className:"mb-8"},r4h("p",{className:"r4-k",style:{color:R4C.lemon}},"Admin Portal"),r4h("h1",{className:"text-4xl sm:text-5xl tracking-tight mb-3"},"Price editor"),
-      r4h("p",{className:"text-[#B8B8B8] m-0"},"Set the prices visitors see on Protected Venue, Cover my parents and Bring 4040 to your state. Changes show on the website as soon as you save. No rebuild needed.")),...ch);
+      r4h("p",{className:"text-[#B8B8B8] m-0"},"Set the prices visitors see on Protected Venue, Cover my parents and Bring 4040 to your state, and the government co-funded areas for the Relief Fund. Changes show on the website as soon as you save. No rebuild needed.")),...ch);
   if(!r4canPrice())return wrap(r4h("div",{className:"r4-sheet",style:{borderColor:"#2A2A2A",maxWidth:"none"}},
     r4h("p",{className:"m-0 text-[#D8D8D8]"},N.session?"Only an administrator can change prices. Ask your administrator for access.":"Sign in as an administrator to change prices."),
     r4h("a",{href:jt("staff"),className:"r4-btn",style:{background:R4C.lemon,marginTop:14,display:"inline-flex",alignItems:"center",textDecoration:"none"}},"Staff sign-in")));
@@ -65,10 +65,12 @@ function R4Prices(){
     +val!==+dval?r4h("small",{className:"r4-muted",style:{fontSize:11}},"Default "+(prefix||"")+dval+(suffix||"")):null);
   const group=(title,note,...ch)=>r4h("div",{className:"r4-sheet",style:{borderColor:"#2A2A2A",maxWidth:"none",marginTop:16}},
     r4h("h2",{className:"text-xl mb-1"},title),note?r4h("p",{className:"r4-muted",style:{fontSize:13,marginTop:0}},note):null,r4h("div",{className:"r4-form r4-form-3"},...ch));
-  const bad=(()=>{const L=[];const walk=(o,p)=>Object.entries(o).forEach(([k,v])=>typeof v==="object"?walk(v,p+k+" "):r4num(v)===null||v===""?L.push(p+k):null);walk(d,"");return L})();
+  const bad=(()=>{const L=[];const walk=(o,p)=>Object.entries(o).forEach(([k,v])=>typeof v==="object"?walk(v,p+k+" "):r4num(v)===null||v===""?L.push(p+k):null);const{cofund:_cf,...nums}=d;walk(nums,"");return L})();
   const save=async()=>{
     if(bad.length){setMsg({ok:!1,t:"Every price must be a number of 0 or more."});return}
     if(d.venue.eventDiscount>90){setMsg({ok:!1,t:"The event discount looks too high. Use a number from 0 to 90."});return}
+    if((d.cofund||[]).some(a=>!String(a.name||"").trim())){setMsg({ok:!1,t:"Give every co-funded area a name, or remove it."});return}
+    if((d.cofund||[]).some(a=>a.limit!==""&&a.limit!=null&&r4num(a.limit)===null)){setMsg({ok:!1,t:"A co-funded area's limit per case must be a number of 0 or more, or empty."});return}
     setBusy(!0);setMsg(null);
     const by=(N.staff&&(N.staff.full_name||N.staff.email))||(N.session&&N.session.user.email)||"This browser",at=new Date().toISOString();
     try{
@@ -105,5 +107,6 @@ function R4Prices(){
     ...R4_DPHASES.map(([n,name])=>group("State deployment · Phase "+n+" · "+name,"US dollars. Setup is paid once; running costs are monthly.",
       ...R4_DMODS.filter(m=>m[1]===n).flatMap(m=>[field(m[2]+" · setup"+(m[6]?" (each)":""),d.deploy[m[0]].setup,x=>setD(o=>{const q=r4clone(o);q.deploy[m[0]].setup=x;return q}),def.deploy[m[0]].setup,"$"),
         field(m[2]+" · monthly"+(m[6]?" (each)":""),d.deploy[m[0]].monthly,x=>setD(o=>{const q=r4clone(o);q.deploy[m[0]].monthly=x;return q}),def.deploy[m[0]].monthly,"$")]))),
+    e.jsx(R4CofundEditor,{list:d.cofund,onChange:L=>setD(o=>({...r4clone(o),cofund:L}))}),
     r4h("div",{className:"flex flex-wrap justify-end gap-2",style:{marginTop:16}},
       r4h("button",{type:"button",className:"r4-btn",disabled:busy,style:{background:R4C.lemon},onClick:save},busy?"Saving…":"Save prices")))}

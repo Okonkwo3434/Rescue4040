@@ -13,7 +13,7 @@ import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 src = (HERE / "original.html").read_text(encoding="utf-8")
-features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js", "venue.js", "prices.js", "deploy.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
+features = "\n".join([(HERE / f).read_text(encoding="utf-8") for f in ("features.js", "net.js", "countries.js", "silent.js", "partners.js", "public.js", "venue.js", "prices.js", "cofund.js", "deploy.js")] + [(ROOT / "api" / "_menu.js").read_text(encoding="utf-8")])
 vendor = (HERE / "vendor" / "supabase-2.120.0.min.js").read_text(encoding="utf-8")
 import json
 cfg_path = HERE / "config.json"
@@ -223,6 +223,23 @@ EDITS = [
     ('const R4MAP={"venue":"cover",', 'const R4MAP={"deploy":"government","venue":"cover",', 1),
     # ---------- December 2026 · banner photo for the Dispatch Centre ----------
     ('const R4MAP={"deploy":"government",', 'const R4MAP={"dispatch":"about","deploy":"government",', 1),
+
+    # ---------- December 2026 · government co-funded areas in the Relief engine (build/cofund.js) ----------
+    # a co-funded case gets 100% of the uncovered cost, capped only by its agreement
+    ('function Jl(n,r){const i=[],l=Math.max(0,n.estimate-n.insurance),o=D1[n.tier],d=Vd[n.category];i.push(n.tier==="public"?"Member of the public: fund pays 60% of uncovered cost":n.tier==="spaceplacers"?"SpacePlacers client: fund pays 100% of uncovered cost":"Rescue4040 member: fund pays 90% of uncovered cost"),',
+     'function Jl(n,r){const i=[],l=Math.max(0,n.estimate-n.insurance),cf=r4cofundRule(n),o=cf?cf.share:D1[n.tier],d=cf?cf.cap:Vd[n.category];i.push(cf?cf.why:n.tier==="public"?"Member of the public, not in a co-funded area: fund pays 60% of uncovered cost":n.tier==="spaceplacers"?"SpacePlacers client: fund pays 100% of uncovered cost":"Rescue4040 member: fund pays 90% of uncovered cost"),', 1),
+    ('m>d&&(i.push(`Capped at ₦${d.toLocaleString()} for ${n.category}`),m=d)',
+     'm>d&&(i.push(cf?`Capped at ₦${d.toLocaleString()} by the co-funding agreement`:`Capped at ₦${d.toLocaleString()} for ${n.category}`),m=d)', 1),
+    # a new case is matched to an area from the incident address
+    ('estimate:0,insurance:0,tier:m,status:"open"};',
+     'estimate:0,insurance:0,tier:m,cofund:r4cofundMatch(r.location&&r.location.address),status:"open"};', 1),
+    ('Qe(r,i,`Relief Fund case ${h} opened (${m})`,"System")',
+     'Qe(r,i,`Relief Fund case ${h} opened (${m}${x.cofund?" · co-funded area: "+(r4cofundById(x.cofund)||{}).name:""})`,"System")', 1),
+    # the caseworker sees and can change the area
+    ('e.jsxs("label",{className:"grid gap-1 text-xs font-semibold",children:["Cover tier",e.jsx("input",{className:Bt,readOnly:!0,value:m.tier})]}),',
+     'e.jsxs("label",{className:"grid gap-1 text-xs font-semibold",children:["Cover tier",e.jsx("input",{className:Bt,readOnly:!0,value:m.tier})]}),e.jsx(R4CofundPick,{c:m,cls:Bt,set:j=>r({type:"RELIEF_UPDATE",caseId:m.id,patch:{cofund:j}})}),', 1),
+    ('children:[j.beneficiary," · ",j.category," · ",j.tier]',
+     'children:[j.beneficiary," · ",j.category," · ",j.tier,j.cofund?" · co-funded":""]', 1),
 ]
 
 sys.path.insert(0, str(HERE))

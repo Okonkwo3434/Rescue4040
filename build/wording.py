@@ -6,12 +6,6 @@ of insurance ("cover", "covered", "coverage") for plans, and says plainly what a
 plan pays for. "Cover my parents" becomes "Care for my parents". The Relief Fund,
 which pays for people who cannot pay, is described as "paid for", not "covered".
 
-Relief Fund promise (Awele, 15 Dec 2026): the rescue and the ride to hospital are
-always free for people who cannot pay. Emergency treatment and family relief are
-paid 100% where a state or local government co-funds the Fund; elsewhere at agreed
-partner rates, as far as the Fund allows. Airlift is sent when medically necessary,
-and insurers get a scene report only with the patient's consent.
-
 Applied to the finished app, after the new components are woven in, so it reaches
 both the compiled app and build/*.js. Each edit states how many times its text
 must appear, and the build stops if any count is wrong.

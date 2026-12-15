@@ -111,9 +111,9 @@ function R4DispatchFund(){
     ["Kept separate","Gifts, sponsorships and grants are held apart from operating income and spent only on what was agreed with the giver."],
     ["Reported regularly","Donors and sponsors receive regular reports on calls answered, response times, people helped and outcomes."],
     ["Open to inspection","Every Relief Fund payout appears on the impact dashboard, and partners are welcome to visit the Dispatch Centre."]];
-  return r4h("section",{className:"border-b border-[#2A2A2A] bg-[#0d0d0d]"},r4h("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-14"},
+  return r4h("div",null,e.jsx(R4CofundPublic,{}),r4h("section",{className:"border-b border-[#2A2A2A] bg-[#0d0d0d]"},r4h("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-14"},
     e.jsx(jd,{color:C,children:"For donors and sponsors"}),
     r4h("h2",{className:"text-3xl sm:text-5xl tracking-tight mt-3 mb-8"},"How every gift is accounted for."),
     r4h("div",{className:"grid sm:grid-cols-3 gap-4 mb-8"},account.map(([t,b])=>r4h("div",{key:t,className:"p-5 rounded-2xl bg-[#111] border border-[#2A2A2A]"},
       r4h("h3",{className:"text-lg mb-1"},t),r4h("p",{className:"text-[#B8B8B8] text-sm m-0"},b)))),
-    r4h("a",{href:jt("partners"),className:"inline-flex items-center h-11 px-5 rounded-xl border border-[#2A2A2A] hover:border-[#BCED09] text-white font-bold no-underline"},"Talk to us about giving")))}
+    r4h("a",{href:jt("partners"),className:"inline-flex items-center h-11 px-5 rounded-xl border border-[#2A2A2A] hover:border-[#BCED09] text-white font-bold no-underline"},"Talk to us about giving"))))}
