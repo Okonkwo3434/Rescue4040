@@ -2,7 +2,7 @@
    PROTECTED VENUE · #/venue   (December 2026)
    A monthly subscription for places where crowds gather every week:
    churches, event centres, hotels, malls, estates, schools, stadiums.
-   The venue picks a level, signs up here and pays monthly through Linili.
+   The venue picks a level, signs up here and pays monthly through Linilis.
    The page opens with a carousel: Protected venues, Protected events,
    Cover my parents and Out and About.
 
@@ -93,7 +93,7 @@ function R4VenueSignup({plan,bill,onClose}){
         r4h("button",{type:"button",className:"r4-x","aria-label":"Close",onClick:onClose},"×")),
       ok?r4h("div",{className:"r4-done"},r4h("div",{className:"r4-tick",style:{background:R4C.lemon}},"✓"),r4h("h3",null,"Your venue is almost protected"),
           r4h("p",{className:"r4-muted"},"Your reference is ",r4h("b",{className:"r4-ref"},ok.ref),". Keep it for your records."),
-          r4h("ol",{className:"r4-steps"},["We call you within two working days to agree a date for the mapping visit.","Our team visits once to map your entrances, car park, assembly point and nearest partner hospital into the Dispatch Centre.","You get a secure Linili payment link. Cover starts the moment payment is confirmed, and your badge is handed over.","Each month, mark your big days in the portal so responders are pre-alerted."].map(x=>r4h("li",{key:x},x))),
+          r4h("ol",{className:"r4-steps"},["We call you within two working days to agree a date for the mapping visit.","Our team visits once to map your entrances, car park, assembly point and nearest partner hospital into the Dispatch Centre.","You get a secure Linilis payment link. Cover starts the moment payment is confirmed, and your badge is handed over.","Each month, mark your big days in the portal so responders are pre-alerted."].map(x=>r4h("li",{key:x},x))),
           r4h("button",{type:"button",className:"r4-btn",style:{background:R4C.lemon},onClick:onClose},"Done")):
       r4h("form",{onSubmit:sub,className:"r4-form"},
         r4h("p",{className:"r4-k r4-wide",style:{color:R4C.lemon,margin:0}},"Your venue"),
@@ -141,7 +141,7 @@ function R4Venue(){
      points:["Dispatch knows who you are the moment you call","Your medical profile reaches responders straight away","My Circle tells your family which hospital you are in","On top of your Individual, Family or Elite plan"],
      price:r4usd(V.outAbout),per:"a month, per member",cta:"See member plans",href:jt("cover-individuals")}];
   return r4h("div",null,
-    e.jsx(Zn,{eyebrow:"Protected Venue · Places where crowds gather",title:"Where people gather,",accent:"help already knows the way.",color:R4C.lemon,children:"Cover for the places your people fill every week, for the big days that come once a year, for whole communities and camps for displaced families, and for the people you love wherever they are. Choose what fits, sign up here, and pay monthly through Linili."}),
+    e.jsx(Zn,{eyebrow:"Protected Venue · Places where crowds gather",title:"Where people gather,",accent:"help already knows the way.",color:R4C.lemon,children:"Cover for the places your people fill every week, for the big days that come once a year, for whole communities and camps for displaced families, and for the people you love wherever they are. Choose what fits, sign up here, and pay monthly through Linilis."}),
     r4sec(e.jsx(jd,{color:R4C.lemon,children:"Ways to be covered"}),r4h2("Pick the cover that fits."),
       e.jsx(R4Carousel,{slides,label:"Ways to be covered"})),
 
@@ -159,13 +159,13 @@ function R4Venue(){
         r4h("ul",{className:"r4-feat"},p[5].map(x=>r4h("li",{key:x},r4h("span",{style:{color:R4C.lemon}},"✓"),x))),
         r4h("p",{className:"r4-muted",style:{fontSize:12,margin:"0 0 12px"}},"Extra covered day: "+r4usd(V.extraDay[p[0]])),
         r4h("button",{type:"button",className:"r4-btn r4-btn-block",style:{background:R4C.lemon},onClick:()=>setOpen(p)},"Protect my venue"))})),
-      r4h("p",{className:"r4-muted",style:{fontSize:12,marginTop:14}},"Prices in US dollars, paid through Linili. Local-currency prices are set for each country. Placeholder prices, to be confirmed before launch. A fixed share of every plan goes to the Relief Fund."))),
+      r4h("p",{className:"r4-muted",style:{fontSize:12,marginTop:14}},"Prices in US dollars, paid through Linilis. Local-currency prices are set for each country. Placeholder prices, to be confirmed before launch. A fixed share of every plan goes to the Relief Fund."))),
 
     r4sec(e.jsx(jd,{color:R4C.lemon,children:"How it works"}),r4h2("From sign-up to covered, in two weeks."),
       r4h("div",{className:"grid sm:grid-cols-2 lg:grid-cols-4 gap-4"},
         r4card("1. Choose and sign up","Pick a level above and tell us about your venue. No payment yet."),
         r4card("2. One mapping visit","Our team maps your entrances, car park, assembly point and nearest partner hospital into the Dispatch Centre, and hands over your badge."),
-        r4card("3. Pay and you're covered","A Linili link lets you pay monthly or yearly. Cover starts the moment payment is confirmed."),
+        r4card("3. Pay and you're covered","A Linilis link lets you pay monthly or yearly. Cover starts the moment payment is confirmed."),
         r4card("4. Mark your big days","Each month, mark your covered days in the portal. Move up a level, down a level or cancel at any time."))),
 
     r4h("div",{ref:eventsRef,style:{scrollMarginTop:80}},

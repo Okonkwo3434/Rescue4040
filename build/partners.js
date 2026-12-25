@@ -72,7 +72,7 @@ function R4InboxForm({kind,subject,fields,color,cta,note,done}){
 const R4_PCUR={USD:["$","US dollars"],GBP:["£","British pounds"],EUR:["€","Euros"],CAD:["C$","Canadian dollars"]};
 /* placeholder prices, set per currency (not live exchange rates) */
 const R4_PPLANS=[
-  ["watch","Parent Watch","For one parent",{USD:29,GBP:23,EUR:27,CAD:39},["Full 4040 emergency cover for your parent","A weekly wellbeing call, in their language","My Circle tells you the moment they are identified at a hospital","Their medical profile ready at partner hospitals","Pay from abroad in your currency, through Linili"]],
+  ["watch","Parent Watch","For one parent",{USD:29,GBP:23,EUR:27,CAD:39},["Full 4040 emergency cover for your parent","A weekly wellbeing call, in their language","My Circle tells you the moment they are identified at a hospital","Their medical profile ready at partner hospitals","Pay from abroad in your currency, through Linilis"]],
   ["care","Parent Care","For up to two parents at one home",{USD:59,GBP:47,EUR:55,CAD:79},["Everything in Parent Watch, for both parents","A daily check-in call at the time they choose","A fall-alert pendant for each parent: one press reaches 4040","If they don’t answer: a second call, then a visit from a 4040 Hero or responder","A short monthly wellbeing note to you"]],
   ["plus","Parent Care Plus","For parents who need more support",{USD:99,GBP:79,EUR:92,CAD:135},["Everything in Parent Care","Priority hospital placement and medical airlift for critical incidents","A named care coordinator you can WhatsApp","Escort to hospital appointments, up to two each quarter","A home safety visit every quarter: falls, gas, wiring and fire"]]];
 const R4_ABROAD=["United Kingdom","United States","Canada","Ireland","Germany","Netherlands","Italy","France","Spain","United Arab Emirates","Saudi Arabia","Qatar","South Africa","Ghana","Australia","China","Other"];
@@ -110,7 +110,7 @@ function R4ParentPortal({plan,cur,bill,onClose}){
         r4h("button",{type:"button",className:"r4-x","aria-label":"Close",onClick:onClose},"×")),
       ok?r4h("div",{className:"r4-done"},r4h("div",{className:"r4-tick",style:{background:R4C.orange}},"✓"),r4h("h3",null,"Your parents are almost covered"),
           r4h("p",{className:"r4-muted"},"Your reference is ",r4h("b",{className:"r4-ref"},ok.ref),". Keep it for your records."),
-          r4h("ol",{className:"r4-steps"},["Our care team calls your parents to introduce ourselves, in their language, and to confirm they are happy to be covered.","You get a secure Linili payment link in "+R4_PCUR[v.currency||cur][1]+".","Cover starts the moment payment is confirmed. "+(two?"The pendants are delivered and set up at their home, and the daily calls begin.":"The weekly calls begin.")].map(x=>r4h("li",{key:x},x))),
+          r4h("ol",{className:"r4-steps"},["Our care team calls your parents to introduce ourselves, in their language, and to confirm they are happy to be covered.","You get a secure Linilis payment link in "+R4_PCUR[v.currency||cur][1]+".","Cover starts the moment payment is confirmed. "+(two?"The pendants are delivered and set up at their home, and the daily calls begin.":"The weekly calls begin.")].map(x=>r4h("li",{key:x},x))),
           r4h("button",{type:"button",className:"r4-btn",style:{background:R4C.orange},onClick:onClose},"Done")):
       r4h("form",{onSubmit:sub,className:"r4-form"},
         r4h("p",{className:"r4-k r4-wide",style:{color:R4C.orange,margin:0}},"About you"),
@@ -162,7 +162,7 @@ function R4Parents(){
         r4h("span",null,r4h("b",{className:"text-white"},t),r4h("span",{className:"r4-muted",style:{display:"block",fontSize:14}},b)))})))),
     r4sec(e.jsx(jd,{color:R4C.orange,children:"Why families abroad choose it"}),r4h2("Built for the distance between you."),
       r4h("div",{className:"grid lg:grid-cols-3 gap-4"},
-        r4card("Pay where you live","Pay by card in pounds, dollars, euros or Canadian dollars, through Linili. No naira account and no transfers home every month."),
+        r4card("Pay where you live","Pay by card in pounds, dollars, euros or Canadian dollars, through Linilis. No naira account and no transfers home every month."),
         r4card("Their language, their time","The daily or weekly call comes in the language your parents are most at ease in, at the time they choose. Many parents tell us things they would not tell their children."),
         r4card("You hear first, at any hour","My Circle reaches you by WhatsApp, SMS and email, whatever the time difference: when a call goes unanswered, when help is on the way, and which hospital they are in."),
         r4card("One press for help","The fall-alert pendant reaches the 4040 Dispatch Centre with one press, even if your parent cannot reach the phone. It works on any network, with no app."),
@@ -186,7 +186,7 @@ const R4_REGS=[
   ["Health","State ministries of health and the national emergency medical framework","Partner hospitals and ambulance operators must hold their own licences and accreditation. We check them before a partner joins and every year after.","hospitals"],
   ["Emergency management","NEMA and State Emergency Management Agencies","Agencies are linked to the dispatch board as responder partners. In a disaster, they lead and we support with dispatch, drones and relief logistics.","government"],
   ["Insurance","National Insurance Commission (NAICOM)","Rescue4040 is not an insurer, and its plans are not insurance. A plan pays for an emergency response service: dispatch, drones, transport and a ready hospital. It never pays medical or hospital bills, and never pays out money for a loss. Treatment costs stay with the patient’s health insurer or HMO, and insurers and HMOs can partner with us so their policyholders get 4040 as part of their cover.","partners"],
-  ["Payments","Central Bank of Nigeria, through Linili","Plan payments, partner payouts and Relief Fund disbursements run through Linili and its licensed banking partners. We never hold card details.",null],
+  ["Payments","Central Bank of Nigeria, through Linilis","Plan payments, partner payouts and Relief Fund disbursements run through Linilis and its licensed banking partners. We never hold card details.",null],
   ["Other countries","Each country’s regulators","Every new country goes through its own checklist before it goes live: short code, aviation, data, health and insurance rules, and local partners.","countries"]];
 function R4Trust(){
   return r4h("div",null,
@@ -201,7 +201,7 @@ function R4Trust(){
         ["Phone",r4h("a",{href:"tel:+2348062796511",className:"text-white"},"+234 806 279 6511")],
         ["Emergency line",r4h("span",{style:{color:R4C.red,fontWeight:800}},"Call or text 4040 · *4040#")],
         ["Response promise","Drone on scene and responders moving within 12 minutes"],
-        ["Payments","Linili, with licensed banking partners"],
+        ["Payments","Linilis, with licensed banking partners"],
         ["Where we operate",r4h("a",{href:jt("countries"),className:"text-white"},"See live and coming-soon countries")]].map(([k,v])=>r4h("tr",{key:k},r4h("th",null,k),r4h("td",null,v))))))),
     r4sec(e.jsx(jd,{color:R4C.yellow,children:"Regulatory map"}),r4h2("The rules we work under."),
       r4h("div",{className:"grid lg:grid-cols-2 gap-4"},R4_REGS.map(([a,reg,b,link])=>r4h("div",{key:a,className:"p-6 rounded-2xl bg-[#111] border border-[#2A2A2A]"},
@@ -253,7 +253,7 @@ function R4Partners(){r4useNet();const demo=r4demo();
       r4h("div",null,e.jsx(jd,{color:R4C.yellow,children:"How onboarding works"}),r4h("h2",{className:"text-3xl sm:text-4xl tracking-tight mt-3 mb-6"},"From first call to first dispatch."),
         r4h("ol",{className:"r4-steps",style:{fontSize:16,gap:14}},[["Talk to us.","Tell us who you are and where you operate."],["Checks.","We verify your licences, insurance, vehicles or facilities, and your people."],["Service agreement.","We agree response standards, data sharing and how you are paid."],["Training and connection.","Your team learns the protocols and is connected to the dispatch board."],["Go live.","You start receiving dispatches. We review results with you every month."]].map(([a,b])=>r4h("li",{key:a},r4h("b",{className:"text-white"},a),"  ",b)))),
       r4h("div",null,e.jsx(jd,{color:R4C.yellow,children:"What we measure, and share with you"}),r4h("h2",{className:"text-3xl sm:text-4xl tracking-tight mt-3 mb-6"},"Clear standards on both sides."),
-        r4h("table",{className:"r4-facts"},r4h("tbody",null,[["Answering 4040","At once, 24 hours a day"],["Drone and responders","Moving within 12 minutes"],["Accepting a dispatch","Measured from the alert to your acceptance"],["Hospital readiness","Bed and team confirmed before the patient arrives"],["Payment to partners","Per completed job, through Linili"],["Reporting","Monthly results for every partner"]].map(([k,v])=>r4h("tr",{key:k},r4h("th",null,k),r4h("td",null,v))))),
+        r4h("table",{className:"r4-facts"},r4h("tbody",null,[["Answering 4040","At once, 24 hours a day"],["Drone and responders","Moving within 12 minutes"],["Accepting a dispatch","Measured from the alert to your acceptance"],["Hospital readiness","Bed and team confirmed before the patient arrives"],["Payment to partners","Per completed job, through Linilis"],["Reporting","Monthly results for every partner"]].map(([k,v])=>r4h("tr",{key:k},r4h("th",null,k),r4h("td",null,v))))),
         r4h("a",{href:jt("trust"),className:"inline-flex items-center gap-1 mt-4 text-sm font-bold no-underline",style:{color:R4C.yellow}},"Trust & compliance ",e.jsx(Fr,{className:"h-3.5 w-3.5"}))))),
     r4sec(r4h("div",{className:"grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 items-start"},
       r4h("div",null,e.jsx(jd,{color:R4C.lemon,children:"Start the conversation"}),r4h("h2",{className:"text-3xl sm:text-5xl tracking-tight mt-3 mb-6"},"Become a partner."),

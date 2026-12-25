@@ -86,7 +86,7 @@ Rescue4040 sends a `POST` to your webhook URL at each step. Each request is sign
 * **Per alert**: a fee for each alert handled, for apps with occasional use.
 * **Enterprise**: a yearly contract with your own service levels and reports.
 
-Prices are set in each partner's proposal, and payments run through Linili.
+Prices are set in each partner's proposal, and payments run through Linilis.
 
 ## Data protection
 

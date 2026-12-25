@@ -215,9 +215,9 @@ built = section("08", "What is already built", "The web app at rescue4040.com al
     ["Relief case desk", "Cases open automatically after incidents with casualties; every payout is logged and published"],
     ["Silent SOS", "*4040# USSD and SMS reporting for callers who cannot speak"],
     ["My Circle", "Up to five people told which hospital a member is in, once they are identified there"],
-    ["4040 Heroes", "Trained community first responders alerted to nearby, safe scenes and paid per verified assist through Linili"],
+    ["4040 Heroes", "Trained community first responders alerted to nearby, safe scenes and paid per verified assist through Linilis"],
     ["4040 in your app", "Partner API with test sandbox and webhooks for banks, ride-hailing, insurers and trackers"],
-    ["Plans and payments", "Subscription portals for families, businesses and government, with Linili payments"],
+    ["Plans and payments", "Subscription portals for families, businesses and government, with Linilis payments"],
     ["Country launch kit", "All 54 African countries, with a per-country checklist before a centre goes live"],
     ["Staff access", "Approved staff only, by role and dispatch centre, on a secure database"]], "small")}
 """, YELLOW, "about")

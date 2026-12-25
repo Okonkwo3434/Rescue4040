@@ -81,7 +81,7 @@ const R4_CHECKS=[
   ["fleet","Responder and drone fleet registered"],
   ["insurance","Insurance and medical indemnity in place"],
   ["team","Dispatch team trained"],
-  ["linili","Linili payments enabled in the local currency"]];
+  ["linili","Linilis payments enabled in the local currency"]];
 const R4_CENTRES_KEY="rescue4040-centres",R4_COUNTRY_KEY="rescue4040-country";
 
 function r4presetCentre(iso){const a=R4_AFRICA.find(x=>x[0]===iso);if(!a)return null;const[code,country,city,lat,lng,cur,dial,tz,langs]=a;
@@ -199,7 +199,7 @@ function R4CentreEditor({c:c0,isNew,onClose,hospOnBoard,packs}){
         r4h("button",{type:"button",className:"r4-mini",style:{justifySelf:"start",height:28},onClick:()=>setG("languages",g.languages.filter(x=>x!==l))},"Remove"))})),
       r4h("div",{className:"flex gap-2"},r4h("select",{className:"r4-input",style:{maxWidth:280},value:"",onChange:ev=>ev.target.value&&setG("languages",[...g.languages,ev.target.value]),"aria-label":"Add a language"},r4h("option",{value:""},"+ Add a language…"),Object.entries(R4_LANG_NAMES).filter(([k])=>!g.languages.includes(k)).map(([k,n])=>r4h("option",{key:k,value:k},n)))))
     :tab==="prices"?r4h("div",{className:"grid gap-3"},
-      r4h("p",{className:"text-sm text-[#D8D8D8] m-0"},"Monthly prices in "+c.currency+", paid through Linili. Type today’s exchange rate to get a starting point from the US dollar placeholders, then round them to what works locally."),
+      r4h("p",{className:"text-sm text-[#D8D8D8] m-0"},"Monthly prices in "+c.currency+", paid through Linilis. Type today’s exchange rate to get a starting point from the US dollar placeholders, then round them to what works locally."),
       r4h("div",{className:"r4-form"},inp("1 US dollar = how many "+c.currency+"?",g.rate,v=>setG("rate",v),{type:"number",ph:"today’s rate"}),
         r4h("div",{className:"r4-label",style:{alignSelf:"end"}},r4h("button",{type:"button",className:"r4-mini",style:{height:46},disabled:!(+g.rate>0),onClick:()=>setG("prices",Object.fromEntries(R4_PLANS.map(([k,,usd])=>[k,Math.round(usd*+g.rate/10)*10])))},"Suggest prices from the rate")),
         R4_PLANS.map(([k,l,usd])=>inp(l+" · "+c.currency+" per month (placeholder $"+usd+")",g.prices[k],v=>setG("prices",{...g.prices,[k]:v}),{type:"number"}))))

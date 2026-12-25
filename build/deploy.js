@@ -157,7 +157,7 @@ function R4Deploy(){
           r4h("ul",{className:"r4-feat",style:{marginTop:14}},
             r4h("li",null,r4h("b",{className:"text-white",style:{minWidth:140}},"Setup, all phases"),r4h("span",null,r4usd(plan.setupTotal))),
             r4h("li",null,r4h("b",{className:"text-white",style:{minWidth:140}},"Running, when complete"),r4h("span",null,r4usd(plan.monthlyFull)+" a month"))),
-          r4h("p",{className:"r4-muted",style:{fontSize:12}},"Placeholder prices in US dollars, before local taxes, and confirmed in your agreement. Paid through Linili in your currency. Running costs start when each phase starts."),
+          r4h("p",{className:"r4-muted",style:{fontSize:12}},"Placeholder prices in US dollars, before local taxes, and confirmed in your agreement. Paid through Linilis in your currency. Running costs start when each phase starts."),
           r4h("button",{type:"button",className:"r4-btn r4-btn-block",style:{background:R4C.orange,marginTop:8},onClick:()=>formRef.current&&formRef.current.scrollIntoView({behavior:"smooth",block:"start"})},"Sign up "+(sub||"your state")))))),
 
     r4h("div",{ref:formRef,style:{scrollMarginTop:80}},

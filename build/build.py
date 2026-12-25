@@ -205,7 +205,7 @@ EDITS = [
     ('sok(rec);d&&d()', 'sok(rec);d&&d();r4inboxSub(rec)', 1),
     # office: Greenland Estate (interim)
     ('[Ye,"Emergency",e.jsx("span",{className:"text-[#F05D5E]",children:"4040"}),"tel:4040"]]', '[Ye,"Emergency",e.jsx("span",{className:"text-[#F05D5E]",children:"4040"}),"tel:4040"],[At,"Office",R4_OFFICE.short,R4_OFFICE.map]]', 1),
-    ('children:["© ",new Date().getFullYear()," Rescue4040 · rescue4040.io · Payments by Linili"]', 'children:["© ",new Date().getFullYear()," Rescue4040 · rescue4040.io · "+R4_OFFICE.short+" · Payments by Linili"]', 1),
+    ('children:["© ",new Date().getFullYear()," Rescue4040 · rescue4040.io · Payments by Linilis"]', 'children:["© ",new Date().getFullYear()," Rescue4040 · rescue4040.io · "+R4_OFFICE.short+" · Payments by Linilis"]', 1),
     ('e.jsx("a",{href:jt("contact"),className:"no-underline hover:text-white",children:"Contact"}),', 'e.jsx("a",{href:jt("contact"),className:"no-underline hover:text-white",children:"Contact"}),e.jsx("a",{href:jt("trust"),className:"no-underline hover:text-white",children:"Trust & compliance"}),e.jsx("a",{href:jt("partners"),className:"no-underline hover:text-white",children:"Partners"}),', 1),
     # Get covered: a door for families abroad
     ('e.jsx("section",{className:"border-b border-[#2A2A2A]",children:e.jsxs("div",{className:"mx-auto max-w-7xl px-4 sm:px-6 py-10 flex flex-wrap items-center justify-between gap-4",children:[e.jsx("p",{className:"text-[#B8B8B8] m-0",children:"Run an ambulance',
